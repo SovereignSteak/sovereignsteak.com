@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A verification report on Alpöge’s Lean formalization of the Riemann Hypothesis and its analogue for Dirichlet L-functions, with links to the theorem statements and proof-checking logs.">
+    <meta name="description" content="Full verification of Alpöge’s original Riemann Hypothesis submission in Lean. Read the source replay and proof export results, or download the evidence and its SHA-256 checksum.">
     <meta name="theme-color" content="#130f0d">
     <title>Riemann Hypothesis in Lean · SovereignSteak</title>
     <link rel="canonical" href="https://sovereignsteak.com/projects/alpoge-rh-lean-verification/">
@@ -25,14 +25,20 @@
         <header class="article-title">
           <p class="eyebrow">Lean verification report</p>
           <h1>Riemann <span>Hypothesis.</span></h1>
-          <p class="article-deck">The Riemann Hypothesis says that every nontrivial zero of the zeta function has real part ½. Alpöge’s Lean submission formalizes this statement and related claims for Dirichlet L-functions.</p>
+          <p class="article-deck">The Riemann Hypothesis says that every nontrivial zero of the zeta function has real part ½. Alpöge’s original Lean submission of 20 November 2026 formalizes this statement and related claims for Dirichlet L-functions.</p>
           <p><a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification">Read the verification report on GitHub</a></p>
         </header>
 
         <aside class="result-card" aria-labelledby="status-title">
-          <strong id="status-title">Verification status</strong>
-          <p>On <time datetime="2026-11-20T19:45:00Z">20 November 2026 at 19:45 UTC</time>, Andrew Sutherland reported that all 175,187 modules compiled and passed Lean kernel replay. A second proof checker, <code>nanoda</code>, accepted the full 61.57 GB proof export. The end-to-end Comparator run was still in progress. <a href="https://math.mit.edu/~drew/grh/">Sutherland’s live verification record</a>.</p>
+          <strong id="status-title">Full verification completed</strong>
+          <p>By <time datetime="2026-11-26T01:36:05Z">26 November 2026 at 01:36 UTC</time>, the FreeBSD run had built all 175,187 submitted modules and replayed their proofs with both Lean and the independent <code>lean4lean</code> checker. The final audit accounted for both replays of all 11,185 dependencies and found zero missing receipts. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/final-source-audit.json">Final source audit</a>.</p>
         </aside>
+
+        <section id="download">
+          <h2>Download the verification package</h2>
+          <p>The ZIP contains the original source archive, verification tools, run receipts, and logs. To check your copy, save the ZIP and checksum together and run <code>sha256sum -c alpoge-rh-lean-verification-handoff.zip.sha256</code>. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/releases/download/verification-2026-11-26/alpoge-rh-lean-verification-handoff.zip">Download ZIP (482 MiB)</a> · <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/releases/download/verification-2026-11-26/alpoge-rh-lean-verification-handoff.zip.sha256">Download SHA-256 file</a> · <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/reproduce.md">Reproduction instructions</a>.</p>
+          <p>ZIP SHA-256<br><code>00944d569eb3237f15d9228c51c41d7ab2641f07a56bd406af5fad1fd9205b66</code></p>
+        </section>
 
         <section>
           <h2>Checking the theorem statements</h2>
@@ -40,9 +46,25 @@
         </section>
 
         <section>
-          <h2>What the proof checks establish</h2>
-          <p>Sutherland’s audit traced all five theorems to three standard Lean axioms, <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. The kernel checks give evidence that the formal statements follow from those axioms under Mathlib’s definitions. <a href="https://math.mit.edu/~drew/grh/audit.log">Axiom audit</a> · <a href="https://math.mit.edu/~drew/grh/nanoda.log">Independent kernel log</a>.</p>
-          <p>Sutherland built and exported the proof outside a sandbox. At the time of his update, a hash comparison with a sandboxed build and checks of the full export by Lean’s default and paranoid kernels were still open. <a href="https://github.com/Deicyde/riemann-hypothesis">Deicyde’s independent verification setup</a>.</p>
+          <h2>Local proof checks</h2>
+          <p id="local-status">On <time datetime="2026-11-21T07:12:16Z">21 November 2026 at 07:12 UTC</time>, our local <code>con-leche</code> run accepted all 1,468,418 declarations in the published proof export and matched all five headline statements against the independent challenge, exiting successfully. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/con-leche-full.log">Local checker log</a>.</p>
+          <p>At <time datetime="2026-11-21T16:59:23Z">16:59 UTC</time>, native and independent replay also covered all 11,185 installed dependency and core modules. For 42 modules with duplicate private theorem names, a separate retry checked the original proof bodies under fresh names after matching their theorem statements. The original failures and retry controls are preserved in the <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/local-2026-11-21.md#duplicate-private-theorems-in-dependency-replay">local verification record</a>.</p>
+          <p>At <time datetime="2026-11-24T05:54:10Z">05:54 UTC on 24 November</time>, our local Lean 4.36.0 Comparator accepted the published solution export against the independent challenge. Its default Lean kernel replay, five statement bindings, and permitted-axiom checks completed with exit code 0; both exports were rehashed after exit. This run used the unsandboxed option and did not rebuild the export from source. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/comparator-result/result.json">Accepted receipt</a> · <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/comparator-result/comparator-full.log">Terminal transcript</a>.</p>
+          <p>The submitted source archive matched the local checkout file by file. The final independent module replay finished at <time datetime="2026-11-25T23:18:24Z">23:18 UTC on 25 November</time> when the deferred Encard module passed on retry. A separate audit traced each of the five headline theorems to three standard Lean axioms, <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/resource-deferrals/encard-fibre/retry-result/receipt.json">Encard retry receipt</a> · <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/headline-audit-result/result.json">Theorem and axiom audit</a>.</p>
+          <p>Five source modules reached the independent checker’s default step limit. All five passed the main scheduler’s higher-limit retries by <time datetime="2026-11-22T03:18:15Z">22 November 2026 at 03:18 UTC</time>. Their acceptance logs and unchanged inputs passed a <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/timeout-main-retries/evidence-audit.json">receipt audit</a>. The original full source run reached terminal <code>incomplete</code> with one independent Encard replay missing; the guarded retry later accepted that replay. The <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/local-2026-11-21.md#source-replay-timeouts">local record</a> preserves the initial failures and the earlier separate diagnostics, including their wrapper’s declaration-count error.</p>
+          <p>The first paranoid-kernel run stopped after a memory-allocation stall. The retry accepted the published export at <time datetime="2026-11-25T12:34:49Z">12:34 UTC on 25 November</time>. A separate audit rehashed the full export and 13 runtime files after the checker exited. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/paranoid-runtime-final.json">Paranoid-kernel audit</a> · <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/local-2026-11-24.md">Local run record</a>.</p>
+        </section>
+
+        <section>
+          <h2>Reproducing the export</h2>
+          <p>At <time datetime="2026-11-26T01:36:05Z">01:36 UTC on 26 November</time>, a fresh export from the locally checked sources finished with exit code 0. Its 61,570,595,615-byte declaration payload matched the published export byte for byte. The full raw files differ only in the Lean Git stamp on the metadata line. The exporter inputs were unchanged, and the postflight audit rehashed the source and dependency files with no missing receipts or errors. This FreeBSD run was unsandboxed. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/export-reproduction/local-source-export-result/result.json">Comparison receipt</a> · <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/export-reproduction/local-source-export-result/postflight.json">Postflight audit</a>.</p>
+          <p>A partial comparison of 28,873 freshly compiled submission modules found no byte matches with the published compiled-file manifest. These local files match their own build receipts, but the differences between builds remain unresolved. The proof checks and reproduction of compiled bytes are separate results. <a href="https://github.com/SovereignSteak/alpoge-rh-lean-verification/blob/main/verification/local-2026-11-21.md#published-artifact-comparison">Artifact comparison and limits</a>.</p>
+        </section>
+
+        <section>
+          <h2>Independent sandboxed verification</h2>
+          <p>In his final update of <time datetime="2026-11-27T17:27:00Z">27 November 2026 at 17:27 UTC</time>, Andrew Sutherland reported that his sandboxed Linux build reproduced the entire 61.57 GB export byte for byte. Lean’s native and paranoid kernels both accepted it. His Lean 4.36.0 Comparator run against the canonical challenge exited successfully at <time datetime="2026-11-25T21:49:00Z">21:49 UTC on 25 November</time>. The earlier standalone Comparator 4.33.0 run used prebuilt artifacts, a stubbed build step, and its own compiled challenge. <a href="https://math.mit.edu/~drew/grh/">Sutherland’s final record</a> · <a href="https://math.mit.edu/~drew/grh/sandbox-timeline.txt">Sandbox timeline</a> · <a href="https://math.mit.edu/~drew/grh/lake-comparator-v4.36.0.log">Canonical Comparator log</a>.</p>
+          <p>The kernel checks establish the five formal statements under Mathlib’s definitions and the three audited axioms. Their generalized Riemann Hypothesis concerns Dirichlet L-functions. Sutherland maintains a separate record for the shorter formalization published on 25 November. <a href="https://math.mit.edu/~drew/shortgrh/">Verification of the shorter submission</a> · <a href="https://github.com/leanprover-community/riemann-hypothesis">Lean community project</a>.</p>
         </section>
       </article>
     </main>
