@@ -3,7 +3,7 @@
 SovereignSteak · [Research article and interactive example](https://sovereignsteak.com/projects/max-5-cut/) · [Proof note](PROOF_NOTE.md) · [Verification transcript](evidence/acceptance.txt)
 
 Ziang Ni asked in [Section 8](https://arxiv.org/html/2611.01402v1#S8) whether the ratio
-33/34 could be improved for five colors under [Theorem 4.1](https://arxiv.org/html/2611.01402v1#S4).
+33/34 could be improved for five colors under [Theorem 4.1](https://arxiv.org/html/2611.01402v1#S4.Thmtheorem1).
 The computer-assisted lower bound here is **34B ≥ 33D** for every finite triple of
 five-color gadgets with nonnegative edge weights, with any number of private auxiliary vertices.
 
@@ -15,6 +15,27 @@ has $B=132$ and $D=66+35+35=136$. Thus the minimum of $B/D$ for $D>0$ is **33/34
 The general approximation threshold for Max-5-Cut remains open.
 The inequality also holds when $D=0$. The equality example with positive
 denominator in the proof note is Ni’s triple.
+
+## Construction and optimality
+
+For every $k \ge 3$, put $L=k-3$. For Ni’s family, [Lemma 5.1](https://arxiv.org/html/2611.01402v1#S5.Thmtheorem1)
+gives $B=D-4$ and $D=2(29+18L+3\binom{L}{2})=3k^2+15k-14$.
+The construction ratio in [Theorem 1.2](https://arxiv.org/html/2611.01402v1#S1.Thmtheorem2) is therefore
+
+$$
+\frac{B}{D}=1-\frac{4}{3k^2+15k-14}.
+$$
+
+| Colors | Ni’s $B$ | Ni’s $D$ | Achieved ratio | Inequality needed for optimality over all allowed triples |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 90 | 94 | 45/47 | $47B \ge 45D$ |
+| 5 | 132 | 136 | 33/34 | $34B \ge 33D$ |
+| 6 | 180 | 184 | 45/46 | $46B \ge 45D$ |
+
+The four- and five-color questions in Section 8 concern the universal inequalities
+in the last column. This package proves the five-color inequality. For six colors
+the construction already gives 45/46, and a matching lower bound would require
+a separate proof.
 
 ## Review the proof
 

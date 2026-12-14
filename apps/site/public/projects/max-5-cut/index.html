@@ -32,13 +32,13 @@
         <header class="article-title">
           <p class="eyebrow">Research · Max-5-Cut</p>
           <h1>A sharp 33/34 bound <span>for five-color cut gadgets.</span></h1>
-          <p class="article-deck">Ziang Ni found three graphs that give a ratio of 33/34 in his Max-5-Cut hardness proof. Could different graphs push that ratio lower under the same criterion? The answer is no, even with arbitrarily many extra vertices.</p>
+          <p class="article-deck">Ziang Ni’s construction works for every number of colors from three onward. For five colors it gives 33/34. Could different graphs push that ratio lower under the same criterion? The answer is no, even with arbitrarily many extra vertices.</p>
           <p class="byline">SovereignSteak · <time datetime="2026-12-13">13 December 2026</time> · <a href="#download">Verify the result</a></p>
         </header>
 
         <aside class="result-card" aria-labelledby="result">
           <strong id="result">Computer-assisted theorem</strong>
-          <p>Every finite triple of five-color cut gadgets with nonnegative edge weights satisfies <b>34B ≥ 33D</b>. Ni’s construction gives <i>B</i> = 132 and <i>D</i> = 136. Since 132/136 = 33/34, this is the minimum of <i>B</i>/<i>D</i> for <i>D</i> &gt; 0 under <a href="https://arxiv.org/html/2611.01402v1#S4">Theorem 4.1</a>.</p>
+          <p>Every finite triple of five-color cut gadgets with nonnegative edge weights satisfies <b>34B ≥ 33D</b>. Ni’s construction gives <i>B</i> = 132 and <i>D</i> = 136. Since 132/136 = 33/34, this is the minimum of <i>B</i>/<i>D</i> for <i>D</i> &gt; 0 under <a href="https://arxiv.org/html/2611.01402v1#S4.Thmtheorem1">Theorem 4.1</a>.</p>
         </aside>
 
         <section>
@@ -48,7 +48,14 @@
           <p><b>To get <i>D</i></b>, give the five globals colors 0, 1, 2, 3, 4 in order. For type <i>t</i>, try the nine triples from {0, 1, 2} whose sum has remainder <i>t</i> modulo 3. Keep the lowest optimized score, <i>C</i><sub>t</sub>. Add those three minima.</p>
           <p><b>To get <i>B</i></b>, give all three gadgets the same boundary. Try every way to color those eight vertices with the five available colors, including cases where globals share a color. Keep the largest total score.</p>
           <p>A smaller <i>B</i>/<i>D</i> would yield a stronger hardness result. Ni’s criterion requires that swapping the last two primary inputs preserve each gadget’s score. His example has that symmetry, and the lower bound holds even without it.</p>
-          <p>This answers the five-color part of <a href="https://arxiv.org/html/2611.01402v1#S8">Ni’s question in Section 8</a>. The approximation threshold for Max-5-Cut in general remains open.</p>
+        </section>
+
+        <section id="construction">
+          <h2>Ni’s construction for every <i>k</i> ≥ 3</h2>
+          <p>For Ni’s family, <a href="https://arxiv.org/html/2611.01402v1#S5.Thmtheorem1">Lemma 5.1</a> gives <i>B</i> = <i>D</i> − 4. Substituting <i>L</i> = <i>k</i> − 3 into his expression for <i>D</i> gives 3<i>k</i>² + 15<i>k</i> − 14. Dividing by <i>D</i> gives the construction ratio in <a href="https://arxiv.org/html/2611.01402v1#S1.Thmtheorem2">Theorem 1.2</a>.</p>
+          <p><b><i>B</i>/<i>D</i> = 1 − 4/(3<i>k</i>² + 15<i>k</i> − 14)</b></p>
+          <p>For four, five and six colors this gives <b>45/47</b>, <b>33/34</b> and <b>45/46</b>, respectively. In <a href="https://arxiv.org/html/2611.01402v1#S8">Section 8</a>, Ni asks whether any allowed gadgets can improve the four- or five-color ratios. The certificate here settles the five-color case. The general approximation threshold for Max-5-Cut remains open.</p>
+          <p>For six colors, Ni’s family already achieves 180/184 = 45/46. Proving optimality would require showing <b>46<i>B</i> ≥ 45<i>D</i></b> for every allowed six-color triple. The five-color proof does not establish that inequality.</p>
         </section>
 
         <section>
