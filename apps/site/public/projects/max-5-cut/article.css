@@ -1,0 +1,69 @@
+.article-title h1 {
+  font-size: clamp(2.35rem, 7.8vw, 4rem);
+  margin-bottom: 1.6rem;
+  text-wrap: balance;
+}
+
+.article-title .eyebrow { font-size: .7rem; color: var(--accent-bright); }
+.article-title .article-deck { font-size: 1.12rem; }
+.article-title .byline { font-size: .85rem; color: var(--muted); }
+.result-card p { margin: .5rem 0 0; }
+.research-article b { color: var(--ink); }
+.research-article pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+#example {
+  margin: 1.6rem 0;
+  padding: clamp(14px, 4vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+#example figcaption { font: 700 1.35rem/1.3 "Playfair Display", Georgia, serif; }
+#example p { margin: .5rem 0 1.2rem; color: var(--muted); font-size: .9rem; }
+.boundary { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; }
+.boundary fieldset { border: 0; padding: 0; margin: 0; }
+.boundary legend, #example output { font-size: .85rem; color: var(--muted); }
+.boundary legend { padding: 0; margin-bottom: .5rem; }
+.boundary select {
+  padding: .5rem;
+  min-width: 3.2rem;
+  min-height: 44px;
+  border: 0;
+  border-radius: 6px;
+  color-scheme: light;
+  color: var(--background);
+  font: 600 1rem "DM Sans", sans-serif;
+  cursor: pointer;
+}
+
+.boundary [data-color="0"] { background: #f79878; }
+.boundary [data-color="1"] { background: #f5cd75; }
+.boundary [data-color="2"] { background: #94d6bc; }
+.boundary [data-color="3"] { background: #94c3f5; }
+.boundary [data-color="4"] { background: #d2b2f3; }
+.boundary button {
+  background: transparent;
+  color: var(--accent-bright);
+  font: inherit;
+  padding: 0;
+  min-height: 44px;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.boundary :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+#example output {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#example output b { display: block; font-size: clamp(1.4rem, 5vw, 2rem); }
+#example output span:last-child { border-left: 1px solid var(--line); }
+#example output span:last-child b { color: var(--accent-bright); }

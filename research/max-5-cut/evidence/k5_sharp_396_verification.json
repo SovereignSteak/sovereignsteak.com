@@ -1,0 +1,81 @@
+{
+  "status": "K5_FULL_CERTIFICATE_EXACT_PASS",
+  "beta": "33/34",
+  "types": [
+    {
+      "type": 0,
+      "rows": 5781,
+      "scopes": 30,
+      "theta_units": "396",
+      "witness_theta_units": [
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44"
+      ],
+      "boundary_atoms": 75,
+      "collision_units": "12",
+      "fixed_fixed": 28,
+      "local_column_column": 8130,
+      "local_fixed_column": 5520,
+      "minimum_fixed_fixed_slack": "0",
+      "minimum_local_column_column_slack": "0",
+      "minimum_fixed_column_sum_of_minima": "0"
+    },
+    {
+      "type": 1,
+      "rows": 5112,
+      "scopes": 3,
+      "theta_units": "396",
+      "witness_theta_units": [
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44"
+      ],
+      "boundary_atoms": 75,
+      "collision_units": "12",
+      "fixed_fixed": 28,
+      "local_column_column": 23250,
+      "local_fixed_column": 3000,
+      "minimum_fixed_fixed_slack": "0",
+      "minimum_local_column_column_slack": "0",
+      "minimum_fixed_column_sum_of_minima": "0"
+    },
+    {
+      "type": 2,
+      "rows": 5112,
+      "scopes": 3,
+      "theta_units": "396",
+      "witness_theta_units": [
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44"
+      ],
+      "boundary_atoms": 75,
+      "collision_units": "12",
+      "fixed_fixed": 28,
+      "local_column_column": 23250,
+      "local_fixed_column": 3000,
+      "minimum_fixed_fixed_slack": "0",
+      "minimum_local_column_column_slack": "0",
+      "minimum_fixed_column_sum_of_minima": "0"
+    }
+  ]
+}

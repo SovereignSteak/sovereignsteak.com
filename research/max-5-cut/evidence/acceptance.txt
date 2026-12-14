@@ -1,0 +1,22 @@
+UTC 2026-12-14T05:07:45Z
+Python 3.14.10
+K5_REVIEW.zip: OK
+2a65da486420b7ec9442b9f9b44e8115846e6ba1fbdbb8e9030f54bcbd833dc5  K5_REVIEW.zip
+No errors detected in compressed data of K5_REVIEW.zip.
+Fresh extraction in research/max-5-cut/review
+$ python3 -B acceptance.py
+MANIFEST_PASS files=57
+BASELINE_PASS raw enumeration, independent edge rebuild, 52 active patterns, 125 canonical primaries, primary symmetry; C=66,35,35 B=132 D=136 W=138
+EXACT_TYPE_PASS t=0 rows=5781 scopes=30 ff=28 cc=8130 fc=5520 theta=396/408 collision=12/408
+EXACT_TYPE_PASS t=1 rows=5112 scopes=3 ff=28 cc=23250 fc=3000 theta=396/408 collision=12/408
+EXACT_TYPE_PASS t=2 rows=5112 scopes=3 ff=28 cc=23250 fc=3000 theta=396/408 collision=12/408
+INDEPENDENT_AGREEMENT_MATRIX_PASS all three expanded types
+REGRESSIONS_PASS corrupted marginal, fixed edge, auxiliary pair; all 64 overlapping-scope toy pairs
+BASELINE_ROW_PULLBACK_PASS all positive rows and all local optimal witness choices [9852, 5112, 5112]
+MATRIX_REBUILD_PASS type=0 rows=547 columns=524
+./models/type0 exact theta 396 rows 95 basic structural variables 141
+MATRIX_REBUILD_PASS type=1 rows=979 columns=386
+./models/type1 exact theta 396 rows 170 basic structural variables 181
+EXACT_BASIS_AND_EXPANSION_PASS
+FIXED_POOL_DUAL_PASS columns=25480 ceiling_units=395.692304796 scope=fixed_marginal_and_disjoint_option_dictionary
+ACCEPTANCE_PASS sharp_ratio=33/34 runtime_seconds=120.755

@@ -1,0 +1,56 @@
+{
+  "status": "K5_BOUNDARY_OBSTRUCTION_AND_REPAIRED_SEED_EXACT_PASS",
+  "method": "independent raw-edge enumeration; no payoff summaries imported",
+  "input_archive": "K5_CONTINUATION_STARTER.zip absent from searched locations; raw Ni JSON copied unchanged",
+  "active_boundary_equality_patterns": 52,
+  "auxiliary_assignments_per_pattern": [
+    15625,
+    5,
+    5
+  ],
+  "C": [
+    66,
+    35,
+    35
+  ],
+  "B": 132,
+  "D": 136,
+  "ratio": "33/34",
+  "seed_atoms": 75,
+  "seed_mass_units": 408,
+  "collision_mass_units_g3_eq_g4": 12,
+  "collision_probability": "1/34",
+  "baseline_expectation_numerators_over_408": [
+    26136,
+    13860,
+    13860
+  ],
+  "target_beta_numerator_over_408": 396,
+  "fixed_fixed_pair_count_per_type": 28,
+  "fixed_fixed_minimum_slack_units": [
+    0,
+    0,
+    0
+  ],
+  "tight_fixed_fixed_pairs_per_type": [
+    10,
+    10,
+    10
+  ],
+  "independent_baseline_rebuild": {
+    "status": "BASELINE_REBUILT_AND_SYMMETRY_PASS",
+    "canonical_primary_tuples": 125,
+    "old_fixed_seed_ceiling": "329/340",
+    "C": [
+      66,
+      35,
+      35
+    ],
+    "D": 136,
+    "B": 132,
+    "W": 138,
+    "ratio": "33/34",
+    "boundary_patterns": 52,
+    "canonical_only_ceiling": "63/65"
+  }
+}

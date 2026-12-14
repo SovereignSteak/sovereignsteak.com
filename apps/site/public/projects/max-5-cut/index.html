@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A computer-assisted proof that 33/34 is the best possible ratio for Max-5-Cut under Ziang Ni’s Theorem 4.1. Explore the example and verify the exact certificate.">
+    <meta name="author" content="SovereignSteak">
+    <meta name="theme-color" content="#130f0d">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="A sharp 33/34 bound for five-color cut gadgets">
+    <meta property="og:description" content="Ziang Ni found a construction achieving 33/34. A matching lower bound answers the five-color question in Section 8 of his paper.">
+    <meta property="og:url" content="https://sovereignsteak.com/projects/max-5-cut/">
+    <title>A sharp 33/34 bound for five-color cut gadgets · SovereignSteak</title>
+    <link rel="canonical" href="https://sovereignsteak.com/projects/max-5-cut/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="article.css">
+    <script defer src="example.js"></script>
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="article-shell">
+      <header class="article-header">
+        <a href="/projects/">All projects</a>
+        <span class="brand-mark__monogram" aria-label="SovereignSteak">SS</span>
+      </header>
+
+      <article class="research-article">
+        <header class="article-title">
+          <p class="eyebrow">Research · Max-5-Cut</p>
+          <h1>A sharp 33/34 bound <span>for five-color cut gadgets.</span></h1>
+          <p class="article-deck">Ziang Ni found three graphs that give a ratio of 33/34 in his Max-5-Cut hardness proof. Could different graphs push that ratio lower under the same criterion? The answer is no, even with arbitrarily many extra vertices.</p>
+          <p class="byline">SovereignSteak · <time datetime="2026-12-13">13 December 2026</time> · <a href="#download">Verify the result</a></p>
+        </header>
+
+        <aside class="result-card" aria-labelledby="result">
+          <strong id="result">Computer-assisted theorem</strong>
+          <p>Every finite triple of five-color cut gadgets with nonnegative edge weights satisfies <b>34B ≥ 33D</b>. Ni’s construction gives <i>B</i> = 132 and <i>D</i> = 136. Since 132/136 = 33/34, this is the minimum of <i>B</i>/<i>D</i> for <i>D</i> &gt; 0 under <a href="https://arxiv.org/html/2611.01402v1#S4">Theorem 4.1</a>.</p>
+        </aside>
+
+        <section>
+          <h2>What the ratio measures</h2>
+          <p>In Max-5-Cut, you color the vertices of a graph with five available colors. An edge earns its weight when its endpoints have different colors. The goal is to earn as much weight as possible.</p>
+          <p>Ni uses a small graph called a gadget to represent an equation. There are three types, one for each possible remainder when you add three inputs modulo 3. Each gadget has three primary vertices for the inputs, five global vertices for reference colors, and its own auxiliary vertices. The primary and global colors together form the <em>boundary</em>. Once it is fixed, each gadget chooses its auxiliary colors to maximize its score.</p>
+          <p><b>To get <i>D</i></b>, give the five globals colors 0, 1, 2, 3, 4 in order. For type <i>t</i>, try the nine triples from {0, 1, 2} whose sum has remainder <i>t</i> modulo 3. Keep the lowest optimized score, <i>C</i><sub>t</sub>. Add those three minima.</p>
+          <p><b>To get <i>B</i></b>, give all three gadgets the same boundary. Try every way to color those eight vertices with the five available colors, including cases where globals share a color. Keep the largest total score.</p>
+          <p>A smaller <i>B</i>/<i>D</i> would yield a stronger hardness result. Ni’s criterion requires that swapping the last two primary inputs preserve each gadget’s score. His example has that symmetry, and the lower bound holds even without it.</p>
+          <p>This answers the five-color part of <a href="https://arxiv.org/html/2611.01402v1#S8">Ni’s question in Section 8</a>. The approximation threshold for Max-5-Cut in general remains open.</p>
+        </section>
+
+        <section>
+          <h2>Why two globals share a color</h2>
+          <p>In <a href="https://arxiv.org/html/2611.01402v1#S5">Ni’s example</a>, the three minima are 66, 35 and 35. They sum to 136, but a shared boundary can earn at most 132. With primaries (0, 1, 2) and globals (0, 1, 2, 3, 4), the scores are 66 + 33 + 33. Change the last global from 4 to 3. Type 0 loses a weight-six edge between the last two globals, while the other gadgets each gain three. The total stays at 132.</p>
+
+          <figure id="example" hidden>
+            <figcaption>Try Ni’s three gadgets</figcaption>
+            <p>Choose the colors of the five vertices that affect the score. The first three globals have no incident edges in this example.</p>
+            <div class="boundary">
+              <fieldset>
+                <legend>Primaries</legend>
+                <select aria-label="Primary 1"></select>
+                <select aria-label="Primary 2"></select>
+                <select aria-label="Primary 3"></select>
+              </fieldset>
+              <fieldset>
+                <legend>Last two globals</legend>
+                <select aria-label="Global 3"></select>
+                <select aria-label="Global 4"></select>
+              </fieldset>
+              <button type="button">Reset colors</button>
+            </div>
+            <output aria-live="polite" aria-atomic="true">
+              <span>Type 0 <b></b></span>
+              <span>Type 1 <b></b></span>
+              <span>Type 2 <b></b></span>
+              <span>Total <b></b></span>
+            </output>
+          </figure>
+
+          <p>That edge also constrains the proof. It earns all six units on every satisfying input. A certificate promising 33/34 of each edge’s value must cut it at least 33 times in 34 on average. Ni’s example already meets the bound exactly, so even a small surplus on this edge would push the expected total above 132. The two globals must therefore match with probability <b>1/34</b>.</p>
+        </section>
+
+        <section>
+          <h2>How a finite check covers every graph</h2>
+          <p>The certificate gives all three types the <a href="https://github.com/SovereignSteak/sovereignsteak.com/blob/max-5-cut-v1/research/max-5-cut/reference/seed_75.json">same distribution on 75 boundaries</a>. It divides the probability into 408 units. The 12 boundaries where the last two globals match get one unit apiece.</p>
+          <p>For one gadget, choose an optimal coloring at each of its nine satisfying inputs. Each auxiliary vertex now has a list of nine colors. A row of the certificate picks a boundary and a rule that reads at most three entries from a list. Applying that same rule to every auxiliary gives a complete coloring, however large the graph is.</p>
+          <p>Two exact checkers verify a guarantee for every possible pair of endpoints. Each satisfying input contributes 44/408 to the required probability of cutting an edge if that input’s coloring cuts it. For example, an edge cut in all nine colorings must be cut with probability at least 9 × 44/408 = 33/34. The <a href="https://github.com/SovereignSteak/sovereignsteak.com/blob/max-5-cut-v1/research/max-5-cut/PROOF_NOTE.md">proof note</a> shows how checks on short lists cover all 5<sup>9</sup> possible lists and all pairs of them.</p>
+          <p>Multiply each guarantee by the nonnegative edge weight and add. Each type earns at least 396/408 of its minimum <i>C</i><sub>t</sub> in expectation. Because the boundary distribution is shared, the three expectations add to an average of the same totals used to define <i>B</i>. Their maximum is at least their average, giving <b><i>B</i> ≥ (33/34)<i>D</i></b>.</p>
+        </section>
+
+        <section id="download">
+          <h2>Verify the result</h2>
+          <p>One checker adds up the weights of rows where two endpoints differ. The other counts where they agree and subtracts that weight from the total. Both use exact arithmetic on the same rational certificate.</p>
+          <p>Browse the <a href="https://github.com/SovereignSteak/sovereignsteak.com/tree/main/research/max-5-cut">proof, certificate and checkers on GitHub</a> or read the <a href="https://github.com/SovereignSteak/sovereignsteak.com/blob/max-5-cut-v1/research/max-5-cut/evidence/acceptance.txt">verification transcript</a>. The full review runs offline with Python 3.10 or newer and its standard library.</p>
+          <p><a href="https://github.com/SovereignSteak/sovereignsteak.com/releases/download/max-5-cut-v1/K5_REVIEW.zip">Download review ZIP (1.69 MiB)</a> · <a href="https://github.com/SovereignSteak/sovereignsteak.com/releases/download/max-5-cut-v1/K5_REVIEW.zip.sha256">Download SHA-256 file</a></p>
+          <p>Save both files in an empty directory and run these commands there.</p>
+          <pre><code>sha256sum -c K5_REVIEW.zip.sha256
+unzip -q K5_REVIEW.zip -d review
+cd review
+python3 -B acceptance.py</code></pre>
+          <p>The final line should begin with <code>ACCEPTANCE_PASS sharp_ratio=33/34</code>. The run also rebuilds Ni’s example and reconstructs the rational certificate from the saved solver bases.</p>
+          <p>ZIP SHA-256<br><code>2a65da486420b7ec9442b9f9b44e8115846e6ba1fbdbb8e9030f54bcbd833dc5</code></p>
+        </section>
+
+        <footer class="article-notes">
+          <p>Ziang Ni, <a href="https://arxiv.org/abs/2611.01402v1"><cite>Improved NP-Hardness of Approximation for Max-3-Cut and for Max-k-Cut with Small k</cite></a>, 1 November 2026. Ni introduced the criterion, gave the attaining example and proved the <a href="https://arxiv.org/html/2611.01402v1#S7">three-color bound</a>. This note supplies the matching lower bound for five colors.</p>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

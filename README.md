@@ -8,11 +8,14 @@ Source for [sovereignsteak.com](https://sovereignsteak.com), its small projects,
 apps/site/          sovereignsteak.com Cloudflare Worker and static assets
 apps/calc/          calc.sovereignsteak.com RPN calculator Worker
 research/koblitz-generators/   SECG Koblitz generator-selection study
+research/max-5-cut/           Sharp 33/34 bound for five-color cut gadgets
 ```
 
 Browser-only projects that are part of the main site live under
 `apps/site/public/projects/`. Independently deployed applications live under `apps/`.
 Research packages, including their reproducibility data, live under `research/`.
+The [Max-5-Cut research note](research/max-5-cut/) links to the proof, the two
+exact checkers, and the full downloadable review package.
 
 ## Common commands
 
