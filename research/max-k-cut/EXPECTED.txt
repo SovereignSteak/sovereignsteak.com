@@ -1,0 +1,204 @@
+PASS public verification manifest and exact file set
+PASS file inventory and SHA-256
+PASS k>=7  44 higher-color checks matched HIGH_ACCEPTANCE.txt
+PASS k=4  minimum 45/47   D=94 B=90
+PASS k=5  minimum 33/34   D=136 B=132
+PASS k=6  minimum 45/46   D=184 B=180, two laws and equality margins
+PASS independent orbit, mixed-case, signed-law and integer checks plus map probability tests
+k 7 exact interval 41919304391878913878515/42641068998057436946492 through 117/119
+k 8 exact interval 382860397355102981716878753157860068295862116470030261564873080018300449613690963020956073607533455158334436402302160177067514120115456417102975951004616104423291694119/388237802859009305224950219496263202583561123697166678900952614770149901286386445682447757852710888260709004234358623076936950396046591249493874869191024517044402118761 through 147/149
+k 9 exact interval 2309394910794797294881943242380843731019184883510371999275533120865841059469474319596802925474973895179500333033449669611673519576142465158601044753239834967268859335667957625023053/2336429129302899226100953935413899550583397519905100228182357087979044925998031601173375806116476643606620543422969789648452255541984998105754857298632686434351789929299608943544308 through 90/91
+k 10 exact interval 2457955343860053397299056598168864204628976677453867442060924672022832345424968359526378505363658199660453408234355125158496738520712239205749693233930240020182702402584851634711139321375414894595903450735425279128840142023256891353591000308946376495108/2483148471114391978309264954166637554739323083386183364792705194787742950374041890970597348711012836479425286117443206864543321246748759094155881065212471560095150247454814370754626359469038948179431436572618821581964272321281019486398861353806290964889 through 2046/2065
+PASS all-k comparison and the two integer candidates through actual D=238
+PASS checkpoint. Unrestricted minima at k = 7, 8, 9, 10 remain open.
+checked ch12a.json rows 70 private pairs 4725 ordered prefix patterns 181
+checked ch12b.json rows 172 private pairs 58653 ordered prefix patterns 181
+ch12 floors in millionths q m Z P O 2106396943 29075209 -4877190 0 0
+ratio floor and weight floors, millionths 81387 18177677 26670206
+checked ch14a.json rows 70 private pairs 4725 ordered prefix patterns 181
+checked ch14b.json rows 178 private pairs 58653 ordered prefix patterns 181
+ch14 floors in millionths q m Z P O 2106388511 28892894 -4759918 0 0
+ratio floor and weight floors, millionths 81621 18310182 26907421
+checked ch18a.json rows 70 private pairs 4725 ordered prefix patterns 181
+checked ch18b.json rows 183 private pairs 58653 ordered prefix patterns 181
+ch18 floors in millionths q m Z P O 2106357766 28317327 -4422394 0 0
+ratio floor and weight floors, millionths 80898 18470205 27313437
+checked exz27o0a.json rows 75 private pairs 4725 ordered prefix patterns 190
+checked exz27o0b.json rows 186 private pairs 58653 ordered prefix patterns 190
+exz27o0 floors in millionths q m Z P O 2105793129 25436225 -124007 0 -15018043
+PASS exclusion margin floor in millionths 3265011
+checked exz27p13a.json rows 51 private pairs 4725 ordered prefix patterns 189
+checked exz27p13b.json rows 186 private pairs 58653 ordered prefix patterns 189
+exz27p13 floors in millionths q m Z P O 2106106211 28059010 12362908 -29795360 0
+PASS exclusion margin floor in millionths 11423599
+checked exz27p14o1a.json rows 62 private pairs 4725 ordered prefix patterns 180
+checked exz27p14o1b.json rows 187 private pairs 58653 ordered prefix patterns 180
+exz27p14o1 floors in millionths q m Z P O 2105357587 26821449 295525 3966925 7559294
+PASS exclusion margin floor in millionths 1547393
+checked rev28a.json rows 63 private pairs 4725 ordered prefix patterns 171
+checked rev28b.json rows 176 private pairs 58653 ordered prefix patterns 171
+rev28 floors in millionths q m Z P O 2105105791 25394557 4165599 0 0
+PASS exclusion margin floor in millionths 862328
+checked tr26a.json rows 67 private pairs 4725 ordered prefix patterns 180
+checked tr26b.json rows 191 private pairs 58653 ordered prefix patterns 180
+tr26 floors in millionths q m Z P O 2106097996 27768880 -2420203 0 0
+PASS exclusion margin floor in millionths 287067
+checked zeroa.json rows 64 private pairs 4725 ordered prefix patterns 163
+checked zerob.json rows 155 private pairs 58653 ordered prefix patterns 163
+zero floors in millionths q m Z P O 2106553501 28202447 -862993368 0 0
+ratio floor and weight floors, millionths 641 135022 193721
+gaps 9 minimal pairs 1 leaf triple orbits 77 four distinct 74
+gaps 10 minimal pairs 1 leaf triple orbits 141 four distinct 138
+gaps 66 minimal pairs 1 leaf triple orbits 141 four distinct 138
+gaps 74 minimal pairs 1 leaf triple orbits 131 four distinct 129
+gaps 114 minimal pairs 6 leaf triple orbits 45 four distinct 43
+PASS mixed stars 21 center laws, 8137 conditional allocations, all 343 leaf words per law
+PASS path coverage by agreements and status [((0, 'all'), 112), ((0, 'none'), 421), ((0, 'partial'), 54), ((1, 'all'), 365), ((2, 'all'), 98)]
+PASS path seed allocations 8340064225 of 13841287201 ordered word quadruples incl repeated middle
+PASS batch arithmetic D 178 max active and private after exceptional-case lemma 48 42
+PASS batch arithmetic D 237 max active and private after exceptional-case lemma 65 58
+k 9 maps 2 all 265356 free 75379 must cross under original test 189977 allow uniform merge 22273 too tight 167704
+PASS no universal partition 9 2 ['000', '233', '424'] cap sum ceiling in millionths 609446
+k 9 maps 3 all 265356 free 48483 must cross under original test 216873 allow uniform merge 35598 too tight 181275
+PASS no universal partition 9 3 ['000', '111', '222', '233'] cap sum ceiling in millionths 677299
+PASS joint family 9 3 36 words 13 templates
+k 10 maps 2 all 499500 free 14631 must cross under original test 484869 allow uniform merge 120177 too tight 364692
+PASS no universal partition 10 2 ['000', '111', '122'] cap sum ceiling in millionths 710955
+PASS joint family 10 2 21 words 3 templates
+PASS frozen 769 obstruction 013 orbit 42 weighted mean excess floor in millionths 26036149
+PASS frozen 769 obstruction 023 orbit 42 weighted mean excess floor in millionths 32478528
+PASS frozen 769 obstruction 033 orbit 21 weighted mean excess floor in millionths 55805236
+PASS frozen 769 obstruction 034 orbit 126 weighted mean excess floor in millionths 56139617
+four-vertex gaps per 100000 in millionths 10 star 100815470 -437109073
+four-vertex gaps per 100000 in millionths 10 path 100815860 -437108683
+four-vertex gaps per 100000 in millionths 114 star 1886712 -568671144
+four-vertex gaps per 100000 in millionths 114 path 1886937 -568670999
+four-vertex gaps per 100000 in millionths 66 star 61304724 -828824415
+four-vertex gaps per 100000 in millionths 66 path 61305065 -828824075
+four-vertex gaps per 100000 in millionths 74 star 17765708 -950177877
+four-vertex gaps per 100000 in millionths 74 path 17766098 -950177487
+four-vertex gaps per 100000 in millionths 9 star 52241873 -670871145
+four-vertex gaps per 100000 in millionths 9 path 52242263 -670870755
+PASS round 02 exact checks
+PASS review/check_star_path.py transcript
+PASS review/recheck_parts.py transcript
+PASS review/check_integer_audit.py transcript
+PASS review/newbounds/check_primary.py transcript
+PASS review/addedbounds/check.py transcript
+PASS review/mixed/check.py transcript
+frame [('full', 589), ('open', 393), ('partial', 68)] 8799368233 of 13841287201
+frame [('full', 1042), ('partial', 8)] 13841155489 of 13841287201
+new seed joints 709 leaf allocations 357519 remaining representatives 3430
+mixed joints 119 leaf allocations 44498 exceptional paths 5
+plans 0 factor 3 deterministic 178 mixtures 169 nodes 729
+plans 1 factor 3 deterministic 172 mixtures 123 nodes 459
+plans 2 factor 1 deterministic 355 mixtures 1290 nodes 1965
+plans 3 factor 3 deterministic 388 mixtures 1657 nodes 3041
+plans 4 factor 3 deterministic 613 mixtures 3121 nodes 6103
+PASS all weighted four-vertex paths under the reflected inequality
+eight seed classes 21 center words 392
+eight mixed classes [75, 83, 91, 92] laws 29 allocations 15345
+PASS reflected inequality for all weighted stars at eight
+9 2 glue 0 887 755 378 668 876 L U floor ppm 1000000 0
+9 2 balanced 0 867 357 413 254 162 L U floor ppm 669135 317903
+9 2 balanced 1 143 342 187 231 814 L U floor ppm 334133 667892
+9 3 glue 0 576 324 238 482 427 288 655 L U floor ppm 1000000 0
+9 3 balanced 0 080 280 126 437 574 003 328 L U floor ppm 666407 326641
+9 3 balanced 1 227 132 326 801 624 758 486 L U floor ppm 333178 667161
+10 2 glue 0 704 205 430 037 670 L U floor ppm 1000000 0
+10 2 balanced 0 552 800 255 007 040 L U floor ppm 645809 315853
+10 2 balanced 1 471 195 396 762 212 L U floor ppm 332324 665981
+ordinary visible 3 patterns 171 margin millionths floor 1957343
+ordinary2 visible 3 patterns 171 margin millionths floor 1203717
+pairlaw two-slot mass 196859922539193553487392368779540837955103455910765502944986500317865109840261578/93483424598438403965122941844019771251851077301603035384831534852443132032311 ratio 5789997721740986867276246140574730528091278115022514792499602950525444407066517/5889455749701619449802745336173245588866617870000991229244386695703917318035593
+tiny visible 2 patterns 92 margin millionths floor 3803177
+hm visible 2 patterns 92 margin millionths floor 1980548
+zmin visible 2 patterns 95 margin millionths floor 2351681
+zmax visible 2 patterns 99 margin millionths floor 6519012
+pmin visible 2 patterns 92 margin millionths floor 349312
+pmax visible 2 patterns 99 margin millionths floor 3846329
+gmin visible 2 patterns 86 margin millionths floor 4318538
+gmax visible 2 patterns 99 margin millionths floor 2720931
+forkp014 visible 2 patterns 98 margin millionths floor 1351160
+osplitg02 visible 2 patterns 98 margin millionths floor 1961989
+t25H63 visible 2 patterns 98 margin millionths floor 85730
+osplit-z024 visible 2 patterns 98 margin millionths floor 257952
+PASS full and projected degree bounds
+scale 178 4169 [('balanced', 1924), ('marks', 11), ('residue', 117), ('retained', 2117)]
+e any caps 44 36 W 178 197
+e 1 caps 42 36 W 178 197
+e 2 caps 43 36 W 178 197
+e 3 caps 44 36 W 178 197
+e 4 caps 44 35 W 178 197
+scale 237 7646 [('balanced', 3315), ('residue', 250), ('retained', 4081)]
+e any caps 57 49 W 237 265
+e 1 caps 55 49 W 237 264
+e 2 caps 56 49 W 237 265
+e 3 caps 57 49 W 237 265
+e 4 caps 57 48 W 237 265
+source 10 best normalized gap millionths floor -14954125
+source 114 best normalized gap millionths floor -5092683
+source 66 best normalized gap millionths floor -13386657
+source 74 best normalized gap millionths floor -9837048
+source 9 best normalized gap millionths floor -13810468
+exploration 12500 halves pairs 36608 positive breaks 35926 strict block at a break best millionths floor -5092683
+PASS Round 03
+PASS auxiliary integer 980c8db874498c55db99a22f02520aefd351530649b062011c2099e3fa287a72
+PASS auxiliary ordinary b67bb6a74e6c24dbf6684a0863503e981d0cb62aec0951e55b23212272b75faf
+PASS auxiliary rows 3ab53cc1f1d2aba0eb2ac89969847234bb478385748e12059225a690eb485d91
+PASS auxiliary cycle 9bcb27be17c568618b05f6e4b48191f670136df3341486603a0f3a0e7ac835bc
+fixed G 14 bounds 67 17 22 28 8
+fixed G 15 bounds 65 16 22 27 9
+fixed G 16 bounds 63 15 23 27 9
+PP direct pairlaw 0 margin floor millionths 53844841
+PP direct pairlaw 1 margin floor millionths 1867597
+PP direct ordinary2 1 margin floor millionths 11736739
+row identities 178 [('color', 429), ('component', 360), ('kept', 1328)]
+row identities 237 [('color', 859), ('component', 474), ('kept', 2748)]
+degree pair 7 7 support totals 0 opposite hit bounds [] forward and backward counts []
+degree pair 7 8 support totals 18 opposite hit bounds [(2, 15), (4, 3)] forward and backward counts []
+degree pair 7 9 support totals 16285 opposite hit bounds [(2, 13563), (3, 2490), (4, 219), (5, 12), (6, 1)] forward and backward counts [((3, 3, 3, 3, 3, 3), 1)]
+degree pair 8 8 support totals 7565 opposite hit bounds [(2, 6273), (3, 996), (4, 282), (5, 12), (6, 2)] forward and backward counts [((2, 2, 2, 4, 4, 4), 1), ((4, 4, 4, 2, 2, 2), 1)]
+PASS line arithmetic, screens, greedy orders, supports and colors
+unrestricted integer sieve through 296 [(178, 175), (237, 233), (296, 291)]
+small fee keys ['-O', 'G', 'zeroD', 'zeroU'] margin floor millionths 12323689
+uniform fee keys ['-O', 'G', 'p0'] margin floor millionths 2527391
+p18 fee keys ['-H', '-O', '-sameD', '-sameU', '-zeroU', 'G', 'oppD', 'p0', 'zero'] margin floor millionths 1819924
+n10 common 3 offset and margin floors in millionths 0 2413921
+a30 common 3 offset and margin floors in millionths 0 4913824
+a23 common 3 offset and margin floors in millionths 0 14493472
+n16 common 3 offset and margin floors in millionths 0 4049731
+n20 common 3 offset and margin floors in millionths 0 11808430
+a0 common 2 offset and margin floors in millionths 0 1053039
+a9 common 2 offset and margin floors in millionths 0 757734
+a3 common 2 offset and margin floors in millionths 0 928047
+a6 common 2 offset and margin floors in millionths 0 419673
+n0 common 2 offset and margin floors in millionths 0 1733977
+a14 common 2 offset and margin floors in millionths 0 169973
+n2 common 2 offset and margin floors in millionths 0 115148
+adj1 adjust 2 offset and margin floors in millionths 2149539553 1821777
+u6 common 2 offset and margin floors in millionths 0 16729437
+u8 common 2 offset and margin floors in millionths 0 368968
+l4 adjust 2 offset and margin floors in millionths 1960268130 5783904
+b2 blind 2 offset and margin floors in millionths 2209992798 242605
+c18_1_9 adjust 2 offset and margin floors in millionths 2070944627 7063292
+c19_0_9 adjust 2 offset and margin floors in millionths 2027192817 1058032
+c19_1_9 adjust 2 offset and margin floors in millionths 2113190378 3211898
+c20_0_9 adjust 2 offset and margin floors in millionths 2181662473 6664052
+c20_1_9 adjust 2 offset and margin floors in millionths 2112750442 3056735
+ten0 adjust 2 offset and margin floors in millionths 1784771195 579844
+ten1 adjust 2 offset and margin floors in millionths 2032033691 9252126
+ten2 adjust 2 offset and margin floors in millionths 1975888160 1408202
+ten3 adjust 2 offset and margin floors in millionths 2067999201 4700841
+ten4 adjust 2 offset and margin floors in millionths 2179395855 7020521
+ten5 adjust 2 offset and margin floors in millionths 2128775637 4519907
+u12 common 2 offset and margin floors in millionths 0 10886426
+PASS second law and offset computation for 32 pairs
+PASS fixed matrices 43 masks 12 undominated LP branches 648 direct coloring rows 16770
+checked seed joints 2199 leaf responses 374762
+opposite pairs 58996 full single law orbits 602 first diagonal gaps 84963260
+both diagonals uncovered ordered frames 263040 of 13841287201 orbits 535
+plan orbits 535 block 534 single 1 plans 26385 mixtures 15804 nodes 25609
+PASS all seven-color weighted four-cycles
+PASS Round 04
+PASS complete offline verification through Round 04

@@ -1,6 +1,6 @@
 # A sharp 33/34 bound for five-color cut gadgets
 
-SovereignSteak · [Research article and interactive example](https://sovereignsteak.com/projects/max-5-cut/) · [Proof note](PROOF_NOTE.md) · [Verification transcript](evidence/acceptance.txt)
+SovereignSteak · [Current Max-k-Cut report](https://sovereignsteak.com/projects/max-k-cut/) · [Proof note](PROOF_NOTE.md) · [Verification transcript](evidence/acceptance.txt)
 
 Ziang Ni asked in [Section 8](https://arxiv.org/html/2611.01402v1#S8) whether the ratio
 33/34 could be improved for five colors under [Theorem 4.1](https://arxiv.org/html/2611.01402v1#S4.Thmtheorem1).
@@ -33,9 +33,8 @@ $$
 | 6 | 180 | 184 | 45/46 | $46B \ge 45D$ |
 
 The four- and five-color questions in Section 8 concern the universal inequalities
-in the last column. This package proves the five-color inequality. For six colors
-the construction already gives 45/46, and a matching lower bound would require
-a separate proof.
+in the last column. This package proves the five-color inequality. The
+[combined report](../max-k-cut/) now includes matching proofs for four and six colors.
 
 ## Review the proof
 

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>When do better cut gadgets appear? · Max-k-Cut · SovereignSteak</title>
+    <meta name="author" content="SovereignSteak">
+    <meta name="description" content="Ni’s three-graph Max-k-Cut construction is optimal at four, five and six colors. A different family improves it for every k ≥ 10. Includes an offline proof checker.">
+    <link rel="canonical" href="https://sovereignsteak.com/projects/max-k-cut/">
+    <meta property="og:title" content="When do better cut gadgets appear?">
+    <meta property="og:description" content="Sharp bounds at four, five and six colors, a better family from ten onward, and the first open case at seven.">
+    <meta property="og:url" content="https://sovereignsteak.com/projects/max-k-cut/">
+    <meta property="og:type" content="article">
+    <meta name="theme-color" content="#100d0b">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="article.css">
+    <script src="example.js" defer></script>
+  </head>
+  <body class="cut-note">
+    <div class="grain" aria-hidden="true"></div>
+    <main class="article-shell">
+      <header class="article-header">
+        <a href="/projects/">All projects</a>
+        <span class="brand-mark__monogram" aria-label="SovereignSteak">SS</span>
+      </header>
+
+      <article class="research-article">
+        <header class="article-title">
+          <p class="eyebrow">Research · Max-<i>k</i>-Cut</p>
+          <h1>When do better <span>cut gadgets appear?</span></h1>
+          <p class="article-deck">Ziang Ni gave one construction for every number of colors from three onward. It’s optimal at four, five and six. By ten colors, a different construction wins. What happens in between?</p>
+          <p class="byline">SovereignSteak · <time datetime="2026-12-15">15 December 2026</time> · <a href="MAX_K_CUT_REPORT_v2.pdf">Read the report (PDF)</a> · <a href="#download">Verify the results</a></p>
+        </header>
+
+        <aside class="result-card" aria-labelledby="result">
+          <strong id="result">Computer-assisted results</strong>
+          <p>Under <a href="https://arxiv.org/html/2611.01402v1#S4.Thmtheorem1">Ni’s Theorem 4.1</a>, the minimum ratio is <b>45/47</b> for four colors, <b>33/34</b> for five and <b>45/46</b> for six. A new family improves on Ni’s example for every integer <b><i>k</i> ≥ 10</b>. The first improvement among <i>k</i> ≥ 4 must occur at <b>7, 8, 9 or 10</b>.</p>
+        </aside>
+
+        <section aria-labelledby="measure">
+          <h2 id="measure">Why smaller is better</h2>
+          <p>Color a graph with <i>k</i> available colors. Each edge earns its weight if its endpoints have different colors. Max-<i>k</i>-Cut asks for the highest score. In a proof about how hard that score is to approximate, a useful gadget makes two scores as different as possible.</p>
+          <p>Ni uses three graphs, one for each possible remainder <i>t</i> when three inputs are added modulo 3. All three graphs have the same input vertices and <i>k</i> reference vertices called globals. Together these form the <b>boundary</b>. Once its colors are fixed, each graph chooses the colors of its private vertices to maximize its own score.</p>
+          <dl class="scores">
+            <dt><i>D</i></dt>
+            <dd>Give the globals distinct colors in order. For graph <i>t</i>, try the nine triples of inputs from {0, 1, 2} with sum <i>t</i> modulo 3. Take its lowest optimized score. Add the three minima.</dd>
+            <dt><i>B</i></dt>
+            <dd>Make all three graphs share one boundary. Try every coloring of that boundary, even those where globals share a color. Take the largest combined score.</dd>
+          </dl>
+          <p>A smaller <i>B</i>/<i>D</i> for positive <i>D</i> gives a stronger hardness factor under this criterion. Ni requires each graph’s optimized score to stay the same when the last two inputs are swapped. The examples have that symmetry. The lower bounds even allow asymmetric graphs.</p>
+        </section>
+
+        <section aria-labelledby="bounds">
+          <h2 id="bounds">Where the bounds meet</h2>
+          <p>An example gives an upper bound on the best possible ratio. A lower bound rules out every smaller value. Ni supplied the examples in the first six rows. The matching lower bounds at four, five and six are the contribution of this project.</p>
+          <table class="cut-table">
+            <caption>Best bounds established here for the full three-graph criterion</caption>
+            <thead>
+              <tr><th scope="col">Colors</th><th scope="col">Lower bound</th><th scope="col">Example</th><th scope="col">Minimum</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">4</th><td>45/47</td><td>45/47</td><td>Exact</td></tr>
+              <tr><th scope="row">5</th><td>33/34</td><td>33/34</td><td>Exact</td></tr>
+              <tr><th scope="row">6</th><td>45/46</td><td>45/46</td><td>Exact</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th scope="row">7</th><td>0.983073487</td><td>117/119</td><td>Open</td></tr>
+              <tr><th scope="row">8</th><td>0.986149196</td><td>147/149</td><td>Open</td></tr>
+              <tr><th scope="row">9</th><td>0.988429258</td><td>90/91</td><td>Open</td></tr>
+              <tr><th scope="row">10</th><td>0.989854361</td><td>2046/2065</td><td>Open</td></tr>
+            </tbody>
+          </table>
+          <p class="cut-caption">Decimal lower bounds are rounded down. The verification package gives the exact fractions.</p>
+          <p>How can a finite calculation rule out graphs of any size? Choose one optimal coloring for each of the nine inputs of a graph. A private vertex now has a list of nine colors. A certificate uses the same rule to turn every list into a new color, so all edges get a consistent coloring. Checking what happens to each pair of lists suffices because edge weights are nonnegative.</p>
+          <p>The hard part is making the three graphs agree on a distribution of boundary colors. Once they agree, their average scores add, and <i>B</i> is at least that average. The <a href="https://github.com/SovereignSteak/sovereignsteak.com/blob/max-5-cut-v1/research/max-5-cut/PROOF_NOTE.md">five-color proof</a> shows why a sharp proof can even need two globals to share a color.</p>
+        </section>
+
+        <section id="construction" aria-labelledby="family">
+          <h2 id="family">A different family from ten onward</h2>
+          <p>In <a href="https://arxiv.org/html/2611.01402v1#S5">Ni’s construction</a>, <i>B</i> falls four units short of <i>D</i>. In the new family the shortfall is 114, but <i>D</i> grows too. The comparison comes down to which shortfall is larger as a fraction of its own total.</p>
+          <figure class="compare" id="example">
+            <figcaption>Compare the two constructions</figcaption>
+            <div class="compare-controls" hidden>
+              <label for="color-count">Number of colors</label>
+              <button type="button" id="less" aria-label="One fewer color">−</button>
+              <output id="current-count" for="color-count">10</output>
+              <button type="button" id="more" aria-label="One more color">+</button>
+              <input type="range" id="color-count" min="10" max="100" value="10" step="1">
+            </div>
+            <div class="pair">
+              <div>
+                <h3>Ni’s family</h3>
+                <div class="formula">1 − 4 / (3<i>k</i>² + 15<i>k</i> − 14)</div>
+                <b id="ni-ratio">108/109</b>
+                <span id="ni-decimal">≈ 0.990825688</span>
+              </div>
+              <div>
+                <h3>New family</h3>
+                <div class="formula">1 − 114 / (57<i>k</i>² + 741<i>k</i> − 720)</div>
+                <b id="new-ratio">2046/2065</b>
+                <span id="new-decimal">≈ 0.990799031</span>
+              </div>
+            </div>
+            <p id="difference" aria-live="polite" aria-atomic="true">At 10 colors the new ratio is smaller by <b>6/225085</b> (about 0.000026657).</p>
+          </figure>
+          <p>The proof works for every integer <i>k</i> ≥ 10. Write <i>s</i> = <i>k</i> − 10. Subtract the new ratio from Ni’s and put both over the product of their positive denominators. The numerator is <b>114<i>s</i>² + 1026<i>s</i> + 144</b>. Every term is nonnegative and the last is strictly positive.</p>
+          <p>The report gives the edge weights and shows why every shared boundary loses at least 114 units. Whether another construction can do even better at ten colors is open.</p>
+        </section>
+
+        <section aria-labelledby="seven">
+          <h2 id="seven">What could beat 117/119?</h2>
+          <p>At seven colors, Ni’s example has <i>B</i> = 234 and <i>D</i> = 238. Two different arguments narrow the search for an improvement.</p>
+          <h3>How large must the integer scores be?</h3>
+          <p>For nonnegative integer edge weights, every triple with <b><i>D</i> ≤ 295</b> satisfies <b>119<i>B</i> ≥ 117<i>D</i></b>. The general lower bound leaves only two possible pairs (<i>D</i>, <i>B</i>) below the target in this range, (178, 175) and (237, 233). Additional exact comparisons rule out both.</p>
+          <p>Here <i>D</i> is the actual sum of the three minima. Reducing 234/238 to 117/119 leaves <i>D</i> at 238. If we cap <i>D</i> anywhere from 238 through 295, the exact minimum is therefore 117/119. Clearing denominators in an arbitrary rational example could take us far beyond this range.</p>
+          <h3>Which private graphs are still possible?</h3>
+          <p>Delete the boundary and look at the connected groups of private vertices. At seven colors, the proof covers groups of at most three vertices, stars of any size, four-vertex paths and four-cycles. All internal edges and attachments to the boundary can have arbitrary nonnegative real weights.</p>
+          <figure class="shapes">
+            <figcaption>All six connected shapes on four private vertices</figcaption>
+            <div class="shape-row">
+              <h4>Covered at seven colors</h4>
+              <ul>
+                <li>
+                  <svg viewBox="0 0 100 70" aria-hidden="true">
+                    <path d="M9 55 36 15 64 55 91 15"/>
+                    <circle cx="9" cy="55" r="6"/><circle cx="36" cy="15" r="6"/><circle cx="64" cy="55" r="6"/><circle cx="91" cy="15" r="6"/>
+                  </svg>
+                  Path
+                </li>
+                <li>
+                  <svg viewBox="0 0 100 70" aria-hidden="true">
+                    <path d="M50 8V36L17 60M50 36 83 60"/>
+                    <circle cx="50" cy="8" r="6"/><circle cx="50" cy="36" r="6"/><circle cx="17" cy="60" r="6"/><circle cx="83" cy="60" r="6"/>
+                  </svg>
+                  Star
+                </li>
+                <li>
+                  <svg viewBox="0 0 100 70" aria-hidden="true">
+                    <path d="M24 9H76V61H24Z"/>
+                    <circle cx="24" cy="9" r="6"/><circle cx="76" cy="9" r="6"/><circle cx="76" cy="61" r="6"/><circle cx="24" cy="61" r="6"/>
+                  </svg>
+                  Four-cycle
+                </li>
+              </ul>
+            </div>
+            <div class="shape-row remaining">
+              <h4>Open at seven colors</h4>
+              <ul>
+                <li>
+                  <svg viewBox="0 0 100 70" aria-hidden="true">
+                    <path d="M14 60 38 10 62 60H14M62 60 88 10"/>
+                    <circle cx="14" cy="60" r="6"/><circle cx="38" cy="10" r="6"/><circle cx="62" cy="60" r="6"/><circle cx="88" cy="10" r="6"/>
+                  </svg>
+                  Triangle with a leaf
+                </li>
+                <li>
+                  <svg viewBox="0 0 100 70" aria-hidden="true">
+                    <path d="M24 9H76V61H24ZM24 9 76 61"/>
+                    <circle cx="24" cy="9" r="6"/><circle cx="76" cy="9" r="6"/><circle cx="76" cy="61" r="6"/><circle cx="24" cy="61" r="6"/>
+                  </svg>
+                  Diamond
+                </li>
+                <li>
+                  <svg viewBox="0 0 100 70" aria-hidden="true">
+                    <path d="M24 9H76V61H24ZM24 9 76 61M76 9 24 61"/>
+                    <circle cx="24" cy="9" r="6"/><circle cx="76" cy="9" r="6"/><circle cx="76" cy="61" r="6"/><circle cx="24" cy="61" r="6"/>
+                  </svg>
+                  Complete graph
+                </li>
+              </ul>
+            </div>
+          </figure>
+          <p>If every private component in either type 1 or type 2 is covered, the whole triple obeys the bound. So an improvement needs an uncovered component in <b>both</b> types. Larger shapes are possible too. At eight colors a related argument covers all weighted stars.</p>
+          <p>There’s a constraint on the boundary too. Of the three globals named 0, 1 and 2, at least two must each have positive-weight edges in more than one graph. Otherwise the construction cannot improve on 117/119.</p>
+          <p>The four-cycle illustrates why shape matters. Choose the colors of two opposite vertices jointly. Given those colors and the boundary, the two remaining vertices can choose their colors independently because they share no edge. For the 535 symmetry classes that escape this method, the proof checks assignments to all four vertices together.</p>
+          <p>Add one diagonal and the cycle becomes a diamond. Now the proof must also control how often the ends of that diagonal get the same color. Solving the diamond would also cover the triangle with a leaf by setting one edge weight to zero.</p>
+        </section>
+
+        <section aria-labelledby="download">
+          <h2 id="download">Verify the results</h2>
+          <p>Read the <a href="MAX_K_CUT_REPORT_v2.pdf">research report (PDF)</a> or browse the <a href="https://github.com/SovereignSteak/sovereignsteak.com/tree/max-k-cut-v1/research/max-k-cut">tagged research files on GitHub</a>. The complete check runs offline with Python 3.10 or newer and the standard library.</p>
+          <p><a href="https://github.com/SovereignSteak/sovereignsteak.com/releases/download/max-k-cut-v1/MAX_K_CUT_VERIFICATION.zip">Download the verification ZIP (230 MiB)</a> · <a href="https://github.com/SovereignSteak/sovereignsteak.com/releases/download/max-k-cut-v1/MAX_K_CUT_VERIFICATION.zip.sha256">Download its SHA-256 file</a></p>
+          <p>Save both files in an empty directory. From that directory run the following commands on Linux.</p>
+          <pre><code>sha256sum -c MAX_K_CUT_VERIFICATION.zip.sha256
+unzip -q MAX_K_CUT_VERIFICATION.zip
+cd MAX_K_CUT_VERIFICATION
+python3 -B -S verify.py</code></pre>
+          <p>A successful run ends with <code>PASS complete offline verification through Round 04</code>. The verifier checks the file inventory and the finite arithmetic. The report and proof notes explain why those checks cover arbitrary graphs under the stated hypotheses.</p>
+        </section>
+
+        <footer class="article-notes">
+          <p>Ziang Ni, <a href="https://arxiv.org/abs/2611.01402v1">Improved NP-Hardness of Approximation for Max-3-Cut and for Max-<i>k</i>-Cut with Small <i>k</i></a>, 1 November 2026. Ni introduced the criterion, gave the original examples and proved the <a href="https://arxiv.org/html/2611.01402v1#S7">three-color bound</a>. He asked about four and five colors in <a href="https://arxiv.org/html/2611.01402v1#S8">Section 8</a>.</p>
+          <p>This is a computer-assisted draft for review. AI agents helped develop proofs, search for constructions, write and check code, and draft the text. Independent mathematical review is welcome. The results concern this finite gadget criterion. They leave open how well algorithms can approximate Max-<i>k</i>-Cut in general.</p>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

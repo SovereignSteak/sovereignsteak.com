@@ -1,0 +1,45 @@
+# The seven-color reflected inequality for a weighted four-cycle
+
+Consider four private vertices with internal edges forming a subgraph of a four-cycle. Allow arbitrary nonnegative real weights on these edges and on their attachments to any of the ten boundary slots. Then the reflected component estimate of Round 03 TREES.md holds. This includes all zero-edge faces. No diagonal edge is assumed. The proof uses the existing reflected law exactly as given, so the estimate can be added over components with the same law.
+
+## Two simultaneous tests
+
+Use type one. Reflect ordinary names and colors for type two. Let W be total weight and ℓ(b) minimum uncut weight at fixed boundary b. The first three slots are primary and the other seven have names 0,…,6. Canonical inputs u have names pinned, with primaries 100,010,001 in the first block and these triples plus one or two modulo three in the other blocks. In checkpoint 01 high/pairs/pair7.json.gz let d be den and L be law divided by d, of total mass 2142. Average L over rotations of the ordinary slots to obtain M, with 381 patterns. The identification with the reflected law and the zero sum of the three adjustments are also inherited checks. Patterns identify colors in order of first appearance, retaining all collisions. An output assignment transports to every realization by extending the correspondence on used colors arbitrarily.
+
+Choose one optimum on each of the nine inputs for the entire component, with arbitrary tie breaking. Normalize any majority block to the first block by rotating digits and ordinary slots together. A vertex then has a word of three digits, indexed in base seven. Let A_e count equalities on edge e in this block. Let η_e be adjust[j]/d for a private attachment to ordinary name j in this frame and zero otherwise. Consider the inequalities
+
+    M·ℓ ≤ 36W + 234 Σ_u ℓ(u)                                    (R)
+    L·ℓ ≤ Σ_e (36 + 702 A_e + η_e) w_e                          (S)
+
+The first is the claim, equivalent to the reflected expected cut comparison at ratio 117/119. Averaging the three versions of the second gives the first, since the optimum costs sum over the nine inputs and the adjustments cancel per edge. If R fails, some normalized frame violates both R and S strictly. We rule this out.
+
+Order the vertices i,j,x,y, where i,j are opposite. Use 40 attachment coordinates in vertex order, followed by ix,jx,iy,jy. The proof enumerates possible words, irrespective of optimality. The 144 simultaneous permutations of the three primary positions and four extra digits preserve both measures, the inputs and the charges. proof/square.py verifies this measure symmetry explicitly. One may swap either opposite pair internally or exchange the two pairs, always transporting the whole component.
+
+## Joint separator laws
+
+Each file in certificates/packed gives a pair of words i,j, an integer multiplier e and masses in units 1/(ed) on triples (boundary pattern k, color c of i, color a of j). In the seed list order the code is 49k+7c+a. Marginalizing must give L. The ten attachment budgets in S for each parent are checked directly. For each eligible leaf word the file gives a conditional allocation on the **same** atoms. It must meet ten more attachment budgets and two joining budgets, including agreements with the respective parent words. The compact coding starts with a default color per atom. If necessary the checker recovers transfers from a small linear system by integer elimination, or reads them directly. It checks nonnegativity, available mass for every transfer and the final twelve budgets. Reconstruction is only a means to obtain numbers for these tests.
+
+For two eligible leaf words draw the two responses independently given the triple. This realizes all marginals simultaneously, with no edge between the leaves. Repeated words are allowed. Thus S holds for the whole frame. More generally the same proof works for any number of leaves in a complete bipartite graph with parts of sizes two and m if a single joint law covers all those leaves within each frame. This last condition is substantive.
+
+The 2,199 laws certify 374,762 responses. In the census expand by the verified symmetries to all 58,996 unordered parent word pairs. For each pair each law supplies a set of leaf words and hence its Cartesian square. For a missing leaf pair at least one word is outside the largest such set. For each such x intersect the complements of all sets containing x to find all missing y. Remove duplicate orderings, account for stabilizers by distinct orbit size, and test the opposite diagonal on every remaining pair. This is exhaustive even when words coincide. Of 343⁴ = 13,841,287,201 ordered quadruples, 84,963,260 miss the first diagonal and 263,040 miss both. The latter form 535 orbits. These are coverage gaps for the supplied laws only.
+
+## Direct plans for every remaining orbit
+
+A plan specifies four colors for every pattern of M, including the support of L. For each such plan compute its vector of uncut masses weighted by L or M. Subtract the respective budget vector
+
+    S budget = 36 + 702 A + η
+    R budget = 36 + 234 (A + T).
+
+Here T is a vector of nonnegative counts such that T·w is at most the sum of the six off-frame optimum costs. The constants apply to each coordinate. If both tests fail strictly, every resulting vector has strictly positive dot product with w, since an assigned cost dominates the minimum. A nonzero nonnegative mixture whose sum is coordinatewise nonpositive is therefore impossible. The mixture is common to the entire graph. No agreement of separate edge couplings is assumed.
+
+To certify T, enumerate all 7⁴ assignments on each off-frame input as 44-bit masks of uncut edges. For factor f=1 keep six lists with one optimal mask in each. For f=3 combine by union within each remaining block, selecting a cheapest optimum among its three inputs. Three times this cost is at most their total. Maintain the invariant that each list contains its selected mask. A branch picks one list. Each child requires every bit in its label, retaining **all** masks in that list containing the label. The checker requires these children to cover the original list, with overlap allowed. Hence at least one path preserves the invariant. At a leaf take the intersection of masks within each current list and sum their indicator vectors times f. This supplies a valid T by nonnegative weights. A terminal root requiring no T also works.
+
+The checker reads the base64 assignments in sorted M order, recomputes both vectors from scratch and tests every leaf mixture. For speed it records the positive coordinates of the summed vector at T=0 as required integer thresholds, dividing by 234 times the total R coefficient and rounding upward, with the same common denominator on both sides. With zero R coefficient the unadjusted sum must already be nonpositive. Each plan uses all four vertices. Each orbit must occur once, with neither extra nor missing orbits.
+
+There are 534 block proofs and one individual-input proof, for words (58,72,113,157) in 355split.gz. This last proof joins seven subtrees covering all 91 first labels. The full check uses 26,385 plans, 15,804 mixtures and 25,609 tree nodes. It rules out simultaneous failure and proves R for all stated weights.
+
+## Independent finite experiments
+
+The fixed-matrix experiment uses **cyclic** vertex order, in contrast to the opposite-pair order above. See notes/cycle/CYCLE.md for the separate reduction. For clarity, three equal edges force the fourth, and enumeration realizes each of the other masks. Minimize attachment cost at fixed mask, then convolve the nine canonical tables by minimum cost at each sum of masks. The 8,020 resulting vectors allow maximization over the branch and prices in either order. A count of nine permits identifying that edge at all inputs. Restricting the reflected assignments this way increases their minimum, the identified price cancels since 36+9·234=2142, and the triangle estimate bounds the rest. This leaves 6,057 vectors before coordinatewise cost dominance. Prices can be clipped at the lesser endpoint attachment sum divided by five, since some color avoiding both neighbors costs at most that amount. No cap is needed for the dual.
+
+On each retained branch, distributing M at each pattern across masks with edge loads at most 36+234 times the canonical count (meaning 36+234n_i) upper bounds the reflected minimum minus the priced loads by the distributed attachment cost. proof/matrices.py reconstructs all mask costs, computes the convolution independently, checks those duals and matches them to rational primal prices by equality. It tests each identification, zero-price faces at the recorded prices, clipping, reversals and the recorded path scores. All 43 matrices and 648 remaining branches passed, including 16,770 direct assignment rows. This is a regression and discovery record. The universal proof above needs none of the sampled matrices.

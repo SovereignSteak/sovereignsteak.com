@@ -1,0 +1,493 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,fancyhdr,xcolor}
+\usepackage[left=.93in,right=.93in,top=1.04in,bottom=1in,headheight=23pt,headsep=19pt,footskip=29pt]{geometry}
+\usepackage[activate={true,nocompatibility},expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142C40}
+\definecolor{ocean}{HTML}{03685F}
+\definecolor{muted}{HTML}{435F70}
+\definecolor{wash}{HTML}{EAF4F1}
+\definecolor{line}{HTML}{A6C8C5}
+\hypersetup{colorlinks=true,linkcolor=ocean,urlcolor=ocean,pdftitle={How far does Ni's construction go for MAX-k-CUT? | Second edition},pdfauthor={SovereignSteak research project}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.19}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ocean}SOVEREIGNSTEAK\quad\color{muted} RESEARCH NOTES}
+\fancyhead[R]{\sffamily\small\color{muted}DISCRETE OPTIMIZATION\quad / \quad 15 DEC 2026}
+\fancyfoot[L]{\sffamily\small\color{muted}Finite MAX-\textit{k}-CUT gadgets\hspace{10pt}\textcolor{line}{/}\hspace{10pt}Computer-assisted draft for review}
+\fancyfoot[R]{\sffamily\bfseries\color{ocean}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .6pt\hfill}}
+\newcommand{\pagehead}[2]{\newpage\pdfbookmark[1]{#2}{sec.\thepage}{\color{ocean}\sffamily\bfseries\small #1}\par\vspace{0pt}{\sffamily\bfseries\fontsize{22}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{ocean}#1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\bfseries\color{ocean}#1}\enspace}
+\newcommand{\note}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-20pt\relax}{#1}}\par\endgroup}
+\newcommand{\file}[1]{{\small\ttfamily\color{ocean}\detokenize{#1}}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\niref}[1]{\href{https://arxiv.org/html/2611.01402v1\#S#1}{Ni, \S #1}}
+\begin{document}\color{ink}\raggedbottom
+\pdfbookmark[1]{Findings}{overview}
+{\sffamily\small\bfseries\color{ocean}SECOND EDITION\qquad FINITE GADGETS\quad /\quad RESULTS THROUGH ROUND 04\par}\vspace{5pt}
+{\sffamily\bfseries\fontsize{28}{31}\selectfont How far does Ni's construction go\\for MAX-\textit{k}-CUT?\par}
+\vspace{5pt}
+{\large At four, five and six colors we prove that no finite triple of gadgets improves on Ziang Ni's construction under his Theorem~4.1. At every integer $k\ge10$ we give a triple that does better.\par}
+
+\sub{What is established}
+Write $\rho_k$ for the smallest ratio $B/D$ in the three-graph criterion of Ni's Theorem 4.1. Smaller ratios are better. A lower bound excludes every smaller example in that criterion. An upper bound comes from an explicit family. The two directions meet in the first three rows.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrl@{}}
+\toprule
+$k$ & Lower bound & Attained upper & Status in the full criterion\\
+\midrule
+4 & $45/47$ & $45/47$ & Exact\\
+5 & $33/34$ & $33/34$ & Exact\\
+6 & $45/46$ & $45/46$ & Exact\\
+\midrule
+7 & $0.983073487059$ & $117/119$ & Open. Integer theorem on p.~9\\
+8 & $0.986149196538$ & $147/149$ & Open. All stars covered on p.~7\\
+9 & $0.988429258063$ & $90/91$ & Open. Conditional bounds on p.~11\\
+10 & $0.989854361288$ & $2046/2065$ & Open. New family on p.~4\\
+\bottomrule
+\end{tabular*}
+\end{center}
+{\small\color{muted}Decimals are rounded down. Exact rational endpoints are printed by \file{verify.py}. The upper bounds for four through nine are Ni's Section 5 family. The ten-color comparison is against $108/109$.}
+
+\note{\lead{First improvement.} Among $k\ge4$, the least $k$ for which Ni's Section 5 family is suboptimal belongs to $\{7,8,9,10\}$. No monotonicity assumption is needed. The construction for $k\ge10$ improves lower-order terms and has the same leading term $1-2/k^2$.}
+
+\sub{Seven colors under two different restrictions}
+For nonnegative integer weights with actual $0<D\le295$, every triple satisfies $119B\ge117D$. With arbitrary nonnegative real weights, the component comparison now covers stars of any order, four-vertex paths and four-cycles. At eight it covers all weighted stars as well.
+
+{\small\textbf{Scope and review.} Ni asks about four and five in \niref{8}. These results concern his finite three-graph criterion and leave general approximation thresholds open. This AI-assisted research draft includes exact, reproducible calculations and invites independent mathematical review.}
+\pagehead{01 \quad FRAMEWORK}{A finite problem with no size cutoff}
+Let $K=\{0,\ldots,k-1\}$. Three finite graphs $I_t$, $t=0,1,2$, have the same ordered primary slots $P=(p_1,p_2,p_3)$ and the same $k$ named global slots $g_i$. All other vertices are private to one graph. Weights are nonnegative reals. Delete loops and combine parallel edges. A cut rewards edges with different endpoint colors.
+
+The global names split into ordinary slots $G=\{g_0,g_1,g_2\}$ and extra slots $Z$. For a boundary $b=(x,y)\in K^3\times K^k$, let $V_t(b)$ be the best cut extending it. Put $y^\circ=(0,\ldots,k-1)$ and
+\[
+ S_t=\{x\in\{0,1,2\}^3:\ \textstyle\sum_i x_i=t\bmod 3\},\qquad |S_t|=9.
+\]
+\[
+ C_t=\min_{x\in S_t} V_t(x,y^\circ),\qquad D=\sum_t C_t>0,\qquad
+ B=\max_{b}\sum_t V_t(b).
+\]
+Every collision is legal in the maximum. All three types see the \emph{same} boundary. Ni's theorem requires each $V_t$ to be invariant under exchanging $x_2,x_3$. All attaining examples obey this. The lower bounds allow asymmetric graphs.
+
+\sub{Why a finite family of tests can suffice}
+Choose one optimal extension at each of the nine canonical inputs in a type. A vertex now has a \emph{word} in $K^9$ recording its colors. The primary words are the coordinate functions, and the global words are the constants. Identify equal words, including matches to fixed slots. All nine chosen cuts survive. Any coloring of the quotient lifts to the original, so $C_t$ stays fixed and the joint maximum can only decrease.
+
+\lead{Finite formulation.} In each type take one slot per word, using the $k+3$ designated words as boundary. Allow every edge. Write $L_{t,s}(w)$ for the cut of the word coloring at coordinate $s$, and $J_z(w)$ for the total cut under a full joint coloring $z$ respecting shared slots. Solve the rational linear program
+\[
+ \min b,\qquad w,c\ge0,\quad \sum_t c_t=1,\quad
+ L_{t,s}(w)\ge c_t\ \ (\forall t,s),\qquad J_z(w)\le b\ \ (\forall z).
+\]
+The quotient, rescaled by $D$, gives a feasible point with $b\le B/D$. Conversely the graph of a feasible point has $D\ge1$ and $B\le b$. Averaging edge weights under simultaneous primary permutations and their induced permutations of word coordinates preserves all inequalities and produces a symmetric example. This proves equivalence even if a quotient loses symmetry.
+
+\note{\lead{Consequence.} A rational optimum exists by finite linear programming. After clearing denominators an integer example suffices, with at most $k^9-k-3$ private slots per type. This observation gives no useful upper bound on its scale. It is a formulation of the column method of Ni, Appendix B, far too large to solve directly.}
+\pagehead{02 \quad CERTIFICATES}{How the lower bounds work}
+\lead{Pullback lemma.} For each type choose weighted rows with total mass $Q$, inducing the same joint distribution on the whole boundary after dividing by $Q$. A row assigns colors to fixed slots and a function of the word to each private vertex. Thus every row gives a simultaneous cut. Let $q_{t,s}\ge0$ sum to $q$ in each type. Suppose every edge $uv$ satisfies
+\[
+ \sum_a w_a[\,a(u)\ne a(v)\,]\ \ge\
+ \sum_{s\in S_t} q_{t,s}[\,u_s\ne v_s\,].
+\]
+Multiply by the edge weight and sum. The right side is at least $q C_t$ for the nine chosen optima. Optimizing again at the sampled boundary bounds the left side above by $Q\E V_t$. The common distribution gives $QB\ge qD$. Matching joint equality patterns suffices, since an output permutation aligns labels on the entire boundary.
+
+\sub{The practical compression}
+A row reads only a few word positions, its \emph{scope}. Private pairs can be checked on the local words. For a fixed-to-private comparison, a sum of minima over scopes lower bounds the minimum of the sum, even for overlapping scopes. Corrections can transfer a signed quantity between scopes if it is the same function of a shared witness coordinate at both ends. They then cancel on every actual edge. Group averaging transports both ends together. These are sufficient conditions. Failure of one small set of tables leaves the full optimization open.
+
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccll@{}}
+\toprule
+$k$ & $(D,B)$ & Lower certificate & Joint boundary support\\
+\midrule
+4 & $(94,90)$ & $q/Q=45/47$ & 45 assignments\\
+5 & $(136,132)$ & $396/408$ & 75 assignments\\
+6 & $(184,180)$ & $1620/1656$ & 831 equality patterns\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\lead{Four.} The explicit rows use canonical global colors throughout. The upper check separately permits every collision and enumerates all 715 boundary partitions into at most four colors. It gives $(C_0,C_1,C_2)=(48,23,23)$.
+
+\lead{Five.} The lower certificate allocates 44 to every witness. Twelve of the 75 boundary atoms have the two extra names tied, with combined mass 12. The graph check gives $(66,35,35)$. Two distinct arithmetic implementations verify the maps.
+
+\lead{Six.} Each witness receives 180. At equality every canonical satisfying value is constant within its type, and every boundary atom of the common law is jointly maximizing. Two valid rational solutions differ on 777 of the 831 masses. Thus the optimum does not identify a unique law. The weighted equality refinements appear in \file{checkpoint01/k6/EQUALITY.md}.
+
+{\small\color{muted}The three sharp lower bounds apply to arbitrary finite private graphs. Ni supplies all three attaining examples. Their construction and the project's certificates play different roles.}
+\pagehead{03 \quad CONSTRUCTION}{A better family from ten colors onward}
+With $L=k-3$ extra globals, Ni's Section 5 ratio is $1-2/\Gamma$ for $\Gamma=29+18L+3\binom L2$. The following family has total weight and completeness
+\[
+ W=D=57k^2+741k-720,\qquad B=W-114.
+\]
+All ordinary globals are isolated. Every type is invariant under primary permutations. Each satisfying local input cuts every edge of its own type.
+
+\lead{Type zero.} Use the six-cycle version of Ni's $E$. Index its cycle positions from 0 to 5. At position $j$ attach to the two primaries other than $p_{1+(j\bmod 3)}$ and to every extra. Cycle and incident edges have weight 57. Join every primary to every extra and every pair of extras with weight 114.
+
+\lead{Type one.} The graph $T$ has primaries $001,010,100$ and 19 private vertices. For each entry $u$--$v$ below, use all simultaneous coordinate permutations, once per undirected edge. For the last two rows, join every permuted word to each extra. The weights are per edge.
+\begin{center}\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lr lr lr@{}}
+\toprule
+Endpoints & Weight & Endpoints & Weight & Endpoints & Weight\\\midrule
+001--110&36&001--112&3&001--120&27\\
+001--122&3&001--220&24&001--222&4\\
+011--102&15&011--122&6&011--202&12\\
+011--222&12&012--120&9&012--121&3\\
+012--220&12&012--221&9&022--211&3\\\midrule
+222--$Z$&16&011--$Z$&36&022--$Z$&24\\
+112--$Z$&3&122--$Z$&9&012--$Z$&27\\\bottomrule
+\end{tabular*}\end{center}
+\lead{Type two.} A single private vertex joins all primaries and extras with weight 62.
+
+\sub{Why the loss is exactly 114}
+Matching two extras, or a primary and an extra, already costs 114. Otherwise exactly three colors are available outside the extras. Up to relabeling, the minimum uncut weights are
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Primary pattern & Type zero & $T$ & Star & Total\\\midrule
+000 & 0 & 114 & 0 & 114\\
+001 & 114 & 0 & 0 & 114\\
+012 & 0 & 52 & 62 & 114\\\bottomrule
+\end{tabular*}\end{center}
+The checker brackets each core minimum by a three-color restriction and a relaxation with a fourth state paying just its extra attachment and escaping core conflicts. The bounds agree. For $s=k-10\ge0$, $2(57\Gamma-W)=72+513s+57s^2>0$. Thus $114/W>2/\Gamma$. At ten colors the improvement is exactly $6/225085$.
+\pagehead{04 \quad TWO BOUNDARY DISTRIBUTIONS}{What a strict improvement must contain}
+At seven and eight colors, two probability laws on boundary equality patterns give more information than the unrestricted numerical certificates. Let $U_i$ be uniform on canonical inputs of sum $i$ and $A_i(F)=\E_{U_i}F$. With $\mu'$ obtained by exchanging ordinary names 1 and 2, the checked identities are
+\[
+ \mu-\mu'=\lambda(U_1-U_2),\quad
+ (r,\lambda)=
+ \begin{cases}
+ (117/119,6/17)& k=7,\\
+ (147/149,48/149)& k=8 .
+ \end{cases}
+\]
+Both laws give at least $rC_0$ in type zero. For a type-one component with optimized boundary value $F$, its native law gives $\E_\mu F\ge r A_1(F)$. Type two has the reflected statement. To prove $B\ge rD$ it suffices to show that one nonzero type can also use the other law.
+
+\sub{Peeling and contrast}
+Repeatedly remove a private vertex with fewer than $k$ distinct positive neighbors, counting boundary neighbors. Reverse coloring cuts every deleted edge for any fixed boundary. These edges add a constant. In the remaining private graph give each connected component its incident boundary edges, and keep boundary-only edges separate. Those fixed edges obey the bound under both laws since the two canonical measures agree on any two slots.
+
+For $t=1,2$, sum $[A_t(F_H)-A_{3-t}(F_H)]_+$ over the components $H$ without a proved opposite-law estimate, calling the sum $d_t$. Under $\mu$ only type two pays a penalty. Under $\mu'$ only type one does. Taking the better inequality gives
+\[
+ B\ge rD-\lambda\min(d_1,d_2).
+\]
+The proofs on pages 6--8 remove all stars at seven and eight, and all triangles, four-vertex paths and four-cycles at seven. If all components in either nonzero type are covered, the target follows.
+
+\sub{A quantitative test from the attachments}
+Write $a_i$ for the vector of weights from $g_i$ to the private vertices of $H$, and $P_j$ for the total weight from $p_j$ to them. Each positive contrast is at most
+\[
+ \min\left\{\min_j P_j,\ \min_{0\le i<j\le2}\|a_i-a_j\|_1\right\}.
+\]
+Indeed, changing one primary by the required shift pairs the two input sets bijectively and costs at most $P_j$. Alternatively transpose ordinary digits $i,j$ on primaries and on a chosen private extension, leaving global colors canonical. Only the two global attachments can change at each vertex, at cost at most the absolute difference of their weights. Optimize and average. These bounds require every primary and three pairwise distinct ordinary attachment vectors in a positive-contrast component.
+
+\lead{After identification.} A strict improvement forces a component with $r A_t(F)-\E_{\rm opposite}F>0$ in each nonzero type. Identifying full words as on page 2 preserves $A_t$ and can only decrease the opposite expectation. Peel again. A positive deficit must survive for every choice of the nine optima.
+
+\pagehead{05 \quad THREE PRIVATE VERTICES}{Why all seven-color triangles are covered}
+A triangle has 30 possible boundary attachments and three internal edges. All 33 weights can vary independently over the nonnegative reals. Paths are included. Let $W_H$ be their sum, $\ell(b)=W_H-F(b)$ the least uncut weight and $M=2142\mu'$. For type one the opposite-law estimate is equivalent to
+\[
+ \sum_b M(b)\ell(b)\le36W_H+234\sum_{x\in S_1}\ell(x,y^\circ). \tag{1}
+\]
+Split the nine type-one optima into three groups by majority digit. Subtract that digit modulo three from ordinary labels and names. Each group then reads $100,010,001$, with $7^3=343$ possible words per vertex.
+
+\sub{Local assignments}
+A seed measure with mass 2142 on 192 patterns averages over its three rotations to $M$ on 381 patterns. Its local loss allowance per edge is $36+702a+e$, where $a$ counts equal positions in the three chosen words and $e$ is an ordinary-slot adjustment. Adjustments cancel on each physical attachment over the rotations. Averaging successful local bounds would give (1). A strict failure of (1) thus requires a simultaneous failure of a local test and (1) in some frame.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Treatment of distinct unordered triples & Symmetry classes\\\midrule
+Condition on the center and check the remaining edge & 48,873\\
+Direct assignments to the entire triple & 16,336\\
+Repeat a cheapest column and reduce to a covered case & 6\\
+Combine local and nine-input inequalities & 6\\\midrule
+Total, covering all $\binom{343}{3}=6{,}666{,}891$ triples & 65,221\\\bottomrule
+\end{tabular*}\end{center}
+Equal words use the pair proof. For conditional sampling, an atom of mass $p>0$ with two leaf allocations $m_c,n_c$ incurs extra coincidence mass $\sum_c m_c n_c/p$. It must fit the third edge's budget. Separate feasible pair assignments alone would not ensure this.
+
+\sub{The twelve genuine seed failures}
+Six have columns permuting $2,3,4$. Their cost is independent of the minority position, so a cheapest column can be repeated in the chosen group. In the other six, every deterministic plan would have positive residual against the weights if both inequalities failed. A nonnegative combination of residuals with nonpositive total contradicts this. Which combination works depends on the remaining six inputs. The proof checks a finite cover of their possible losses.
+
+{\small\color{muted}A separate checker counted the classes by Burnside's lemma and checked 812 plans, 961 mixtures and 37,156 projected products. All twelve separating examples violate the seed test while satisfying (1). The scope of this certificate matters when extending it to larger graphs.}
+\pagehead{06 \quad WEIGHTED COMPONENTS}{One center for arbitrarily many leaves}
+A star may have arbitrarily many private vertices and each may attach to every boundary slot. At both seven and eight colors the reflected estimate holds for \emph{every} such star. The key question is whether the center can have one color distribution compatible with all of the leaves at once.
+
+\sub{A common comparison}
+Put $(Q,h)=(2142,234)$ at seven or $(2682,294)$ at eight. With $M=Q\mu'$ the goal for type one is $M\cdot\ell\le36W_H+h\sum_{u\in S_1}\ell(u,y^\circ)$. As on page~6, if this fails, some majority block fails its seed test as well. In that block let $A_e$ count agreements of the endpoint words and let $\eta_e$ be the ordinary-slot correction. The seed measure is $L$.
+
+Take nonnegative edge counts $T_e$ such that $\sum_e w_e T_e$ is at most the sum of the six minimum losses outside the block. For one $t\in[0,1]$, seek assignments with boundary mass $(1-t)L+tM$ and coincidence mass on every edge at most
+\[
+ (1-t)(36+3hA_e+\eta_e)+t\bigl(36+h(A_e+T_e)\bigr).
+\]
+Multiplying by weights and summing contradicts simultaneous failure. The same $t$ and the same center distribution must work throughout the star.
+
+\sub{What the tables have to do}
+Sample a boundary and center color. Each leaf now needs a conditional distribution respecting its own attachments and its edge to the center. Draw leaves independently given this shared choice. Repeated words and arbitrarily many leaves cost no additional compatibility checks. The charges for different leaves come from separate edges of the chosen whole-star optima.
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrl@{}}
+\toprule
+Colors & Center words & Covered directly & Remaining center orbits\\\midrule
+7 & 343 &252 & 5, resolved by mixed comparisons\\
+8 & 512 &392 & 4, resolved by mixed comparisons\\\bottomrule
+\end{tabular*}
+\end{center}
+At seven, 21 additional laws and 8,137 conditional allocations handle the five orbits. At eight the four exceptional representatives $113,133,134,123$ use $t=1/12,1/7,1/7,1/6$ respectively. The proofs account for ties when several off-block choices are optimal.
+
+\sub{From one center to two}
+For a path $x$--$i$--$j$--$y$ at seven, sample the two middle colors \emph{jointly}. Conditional on that pair and the boundary, the end vertices can be sampled separately. The seed tables leave 131,712 of $343^4$ ordered choices uncovered. Mixed comparisons and five exhaustive case splits cover the rest. See \file{round02/STARS.md} and \file{round03/TREES.md}.
+\pagehead{07 \quad FOUR PRIVATE VERTICES}{All weighted four-cycles at seven colors}
+Let $i,j$ be opposite vertices of a four-cycle, with $x,y$ the other pair. There are 40 attachment weights and four internal weights. They can vary independently over the nonnegative reals. The reflected estimate (1) on page~6 holds for every such component.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\begin{scope}[shift={(0.0,0)}]
+\draw[ocean] (0, 0.02) -- (0, 0.6);
+\draw[ocean] (0, 0.02) -- (-0.54, -0.42);
+\draw[ocean] (0, 0.02) -- (0.54, -0.42);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (0, 0.02) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (0, 0.6) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (-0.54, -0.42) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (0.54, -0.42) circle (3.3pt);
+\node[font=\footnotesize\sffamily\bfseries] at (0,-.84) {Star};
+\node[font=\footnotesize\sffamily,text=ocean] at (0,-1.22) {Covered};
+\end{scope}
+\begin{scope}[shift={(2.7,0)}]
+\draw[ocean] (-0.5, 0.42) -- (0.5, 0.42);
+\draw[ocean] (0.5, 0.42) -- (0.5, -0.42);
+\draw[ocean] (0.5, -0.42) -- (-0.5, -0.42);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (-0.5, 0.42) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (0.5, 0.42) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (0.5, -0.42) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (-0.5, -0.42) circle (3.3pt);
+\node[font=\footnotesize\sffamily\bfseries] at (0,-.84) {Path};
+\node[font=\footnotesize\sffamily,text=ocean] at (0,-1.22) {Covered};
+\end{scope}
+\begin{scope}[shift={(5.4,0)}]
+\draw[ocean] (-0.5, 0.42) -- (0.5, 0.42);
+\draw[ocean] (0.5, 0.42) -- (0.5, -0.42);
+\draw[ocean] (0.5, -0.42) -- (-0.5, -0.42);
+\draw[ocean] (-0.5, -0.42) -- (-0.5, 0.42);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (-0.5, 0.42) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (0.5, 0.42) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (0.5, -0.42) circle (3.3pt);
+\filldraw[fill=ocean,draw=white,line width=.6pt] (-0.5, -0.42) circle (3.3pt);
+\node[font=\footnotesize\sffamily\bfseries] at (0,-.84) {Cycle};
+\node[font=\footnotesize\sffamily,text=ocean] at (0,-1.22) {Covered};
+\end{scope}
+\begin{scope}[shift={(8.1,0)}]
+\draw[muted] (-0.5, 0.42) -- (0.5, 0.42);
+\draw[muted] (0.5, 0.42) -- (0.5, -0.42);
+\draw[muted] (0.5, -0.42) -- (-0.5, -0.42);
+\draw[muted] (-0.5, 0.42) -- (0.5, -0.42);
+\filldraw[fill=muted,draw=white,line width=.6pt] (-0.5, 0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (0.5, 0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (0.5, -0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (-0.5, -0.42) circle (3.3pt);
+\node[font=\footnotesize\sffamily\bfseries] at (0,-.84) {Pendant triangle};
+\node[font=\footnotesize\sffamily,text=muted] at (0,-1.22) {Open};
+\end{scope}
+\begin{scope}[shift={(10.8,0)}]
+\draw[muted] (-0.5, 0.42) -- (0.5, 0.42);
+\draw[muted] (0.5, 0.42) -- (0.5, -0.42);
+\draw[muted] (0.5, -0.42) -- (-0.5, -0.42);
+\draw[muted] (-0.5, -0.42) -- (-0.5, 0.42);
+\draw[muted] (-0.5, 0.42) -- (0.5, -0.42);
+\filldraw[fill=muted,draw=white,line width=.6pt] (-0.5, 0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (0.5, 0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (0.5, -0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (-0.5, -0.42) circle (3.3pt);
+\node[font=\footnotesize\sffamily\bfseries] at (0,-.84) {Diamond};
+\node[font=\footnotesize\sffamily,text=muted] at (0,-1.22) {Open};
+\end{scope}
+\begin{scope}[shift={(13.5,0)}]
+\draw[muted] (-0.5, 0.42) -- (0.5, 0.42);
+\draw[muted] (0.5, 0.42) -- (0.5, -0.42);
+\draw[muted] (0.5, -0.42) -- (-0.5, -0.42);
+\draw[muted] (-0.5, -0.42) -- (-0.5, 0.42);
+\draw[muted] (-0.5, 0.42) -- (0.5, -0.42);
+\draw[muted] (0.5, 0.42) -- (-0.5, -0.42);
+\filldraw[fill=muted,draw=white,line width=.6pt] (-0.5, 0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (0.5, 0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (0.5, -0.42) circle (3.3pt);
+\filldraw[fill=muted,draw=white,line width=.6pt] (-0.5, -0.42) circle (3.3pt);
+\node[font=\footnotesize\sffamily\bfseries] at (0,-.84) {Complete};
+\node[font=\footnotesize\sffamily,text=muted] at (0,-1.22) {Open};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}Connected simple shapes on four private vertices. Edges to the boundary are omitted. Open shapes lie outside these uniform proofs. An open shape need not violate the bound.}
+
+\sub{Why checking both diagonals helps}
+A joint law on the boundary and the colors at $i,j$ admits a set of possible leaf words. Both $x$ and $y$ must fit that \emph{same} law. Each has two incident edges to the parents. They can be sampled independently conditional on the atom because there is no edge $xy$. If this assignment fails, exchange the two opposite pairs and try again.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+Exhaustive count & Cases\\\midrule
+Ordered word quadruples, including repetitions & 13,841,287,201\\
+Uncovered using the first diagonal & 84,963,260\\
+Uncovered after trying both diagonals & 263,040\\
+Remaining symmetry classes requiring direct plans & 535\\
+Classes left after the direct checks & 0\\\bottomrule
+\end{tabular*}
+\end{center}
+The count uses 2,199 joint laws, 374,762 responses and the 144 simultaneous permutations of primary positions and extra names. The last 535 classes need an additional argument.
+
+\sub{From finitely many plans to real weights}
+A plan colors all four vertices at every boundary pattern. Subtract the corresponding seed or reflected allowance from its vector of uncut masses. If both tests fail, every such residual has positive dot product with the weights. A nonzero nonnegative combination that is nonpositive in every coordinate contradicts that for \emph{all} nonnegative weights.
+
+The checker enumerates all $7^4$ assignments per off-block input. A branching proof retains all masks compatible with each child and checks that the children cover the parent. At a leaf only guaranteed hits are charged. Of the 535 proofs, 534 use blocks of three inputs. One needs the six inputs separately. See \file{round04/CYCLES.md}.
+\pagehead{08 \quad SEVEN COLORS}{The integer bound through 295}
+\lead{Theorem.} For finite triples with nonnegative integer edge weights and $0<D\le295$, one has $119B\ge117D$. This lower bound permits asymmetric graphs and arbitrary shared boundary colors. Ni's example attains $(D,B)=(238,234)$. It follows that
+\[
+ \min_{0<D\le N} B/D=117/119\qquad (238\le N\le295,\quad N\text{ an integer}).
+\]
+\note{\lead{What is being capped?} $D$ is the actual sum of the three satisfying minima in integer weight units. Although $234/238=117/119$, cancelling a fraction need not produce a graph of half the weight. The theorem gives no universal upper limit on the scale needed to clear rational denominators.}
+
+\sub{Why only two cases remain after division}
+The common-law method on page 3 gives the following unconditional seven-color bounds
+\[
+ \alpha=\frac{41919304391878913878515}{42641068998057436946492}
+ \le \rho_7\le\frac{117}{119}.
+\]
+For each positive integer $D\le295$, a strict improvement requires an integer $B$ with
+\[
+ \left\lceil \alpha D\right\rceil\ \le\ B\ \le\
+ \left\lfloor(117D-1)/119\right\rfloor .
+\]
+Exact division leaves just two pairs. Both are excluded on the next page.
+\begin{center}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}rrrll@{}}
+\toprule
+$D$ & $B$ & $D-B$ & Canonical boundaries at $B$ & New table pairs\\\midrule
+178&175&3& All 27 required & 3\\
+237&233&4& All 27 required & 29\\\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{Forcing all 27 maxima}
+At a canonical input write $\Delta(x)=B-\sum_t V_t(x,y^\circ)\ge0$. Each unit of shortfall consumes the mass of that input in a common boundary comparison. Retaining these shortfalls and the signed excess on selected edge classes gives
+\[
+ 2142 B\ \ge\ q D + \sum_x m_x\Delta(x) + \sum_j f_j W_j ,
+\]
+where $W_j$ are sums of edge weights and $f_j$ may be signed. All coefficients must come from one comparison. Different comparisons can rule out different cases.
+
+At 237 an earlier comparison forces all shortfalls to vanish. At 178 it leaves at most one unit on a minority input. Five comparisons split the possible type-zero attachments and ordinary edges, ruling out that last unit. See \file{round02/INTEGER.md}.
+
+\pagehead{09 \quad EXCLUSION PROOF}{What the witness colors force}
+Fix one optimizing private coloring at each satisfying input and use it throughout. After privatizing globals used in only one type, let $H$ be the sum of the three primary degrees and $G$ the sum of the degrees at the three ordinary globals. Put $L=D-B$.
+
+\sub{Deleting and reinserting a primary}
+Fix the other two digits. For each type complete the missing primary to its satisfying digit and remove it from its chosen coloring. Write $s$ for total satisfying excess over the minima, $u$ for incident uncut weight and $w(c)$ for the combined weight to neighbors colored $c$. Reinserting the same color $c$ in all three graphs gives
+\[
+ D+s+u-w(c)\le B,\qquad d_i=\sum_c w(c)\ge7(L+s+u).
+\]
+Consequently $H\ge21L$. The certified upper bounds force every primary degree below $7(L+1)$ in the surviving branches. Thus $s=u=0$ by integrality. At $d_i=7L$ every color has load exactly $L$.
+
+\sub{Six orientations of the ordinary colors}
+A minority input has one digit different from the other two. Hold the minority position fixed and run through all six permutations of the three ordinary colors. One nonzero type is satisfied. Add the other nonzero type's deficits $C_t-V_t$ over all 18 such inputs and call the result $A$. The total type-zero deficit there is $18L-A$.
+
+Once edges between primaries and from primaries to ordinary globals are excluded, a type-zero deficit must be paid by private neighbors displaying the new digit. Count those incident weights in the satisfying witnesses, with $U$ for equal and $V$ for different remaining primary digits. Each minority target appears once in the first count and twice in the second. Thus $U\ge18L-A$ and $V\ge2(18L-A)$.
+
+\lead{At 178.} Two ordinary names survive. For $G\le15$, compatible color sets force $A\le12$, so $U\ge42$ and $V\ge84$. One comparison excludes this branch. At $G=16$ all primary directions are tight. Two comparisons separate a type-zero deficit of three from the case with every such deficit equal to two.
+
+\lead{At 237.} Full laws first eliminate three active ordinary names. Only then can one forget an isolated slot. In the two-name case the surviving constraints force $G=16$ and $A=18$. Both nonzero types then have deficit two at sum-zero inputs. The three surviving color arrays determine the remaining orientation counts. Adjusted comparisons exclude each.
+
+{\small\color{muted}The complete branches, including the special marginal comparison for vanishing type-zero ordinary attachments, appear in \file{round04/INTEGER.md} and \file{round04/TABLES.md}. Every sign decision uses rational arithmetic.}
+\pagehead{10 \quad CONDITIONAL SHARPNESS}{Larger components and higher colors}
+\lead{A useful condition on the globals.} Suppose each ordinary global has positive edges in at most one type. Treat that slot as a private vertex there and insert an isolated replacement. The chosen witnesses still achieve at least the original $C_t$. The optimized choices of the three old slots can be realized simultaneously in the original joint maximum. The component tests below apply after this operation.
+
+At seven and eight this condition alone guarantees Ni's lower bound. After privatization, canonical color reflection interchanges $S_1$ and $S_2$ with all active extra slots fixed. Hence the contrast vanishes. In fact, if only one ordinary global is shared, privatize the other two and transpose their digits instead. This again interchanges the two input sets. A strict improvement therefore needs at least two genuinely shared ordinary names.
+
+\sub{Two more restrictions at seven colors}
+If at most two ordinary names have positive edges in multiple types, a projected common boundary comparison gives $B/D>0.98311252649$. The unused name can be forgotten only after privatization. For arbitrary real weights a strict improvement also requires type-zero private attachments to extra globals of total weight greater than $0.0816D$. See \file{round03/INCIDENCE.md} and \file{round02/INTEGER.md}.
+
+\sub{Nine colors under the global condition}
+With no further restriction the lower bound is $0.988857713241$ rounded down. It rises to the attained $90/91$ when the nonzero private graphs are three-colorable. Choose one tripartition for each such component and randomly biject its parts to three maps in a single sampled row. A cross-part edge averages six ordered map pairs. The checked loss budget is $36+1080a$ where $a$ is the number of matching witness positions. The 139 rows cover all $729^2$ ordered pairs of three-digit words. Total mass is 3276 and witness credit is 3240.
+
+Only edges failing the same-part test actually need to cross. At nine the three-map list has 216,873 such distinct unordered pairs. The two-map method has its own list. The two lists cannot be interchanged.
+
+\sub{Ten colors under the global condition}
+The attained $2046/2065$ holds on a componentwise union for types one and two. Each component can satisfy the two-map crossing test, use only the 769 allowed words, or satisfy the edge test. An allowed word avoids the combination of an extra digit and exactly one zero. The edge test requires an all-ordinary endpoint or a common digit in the same position on each edge. Type zero is unrestricted. The bipartite subclass alone has the lower bound, with attainment there unresolved.
+
+{\small\color{muted}The nonzero witnesses use one minority digit in each position. Exchange digits 1 and 2 for type two. Follow each table's position order. The maps for different components can be sampled conditional on a common boundary. Within one component the same row must serve every edge.}
+
+\pagehead{11 \quad THE GENERAL FAMILY}{An infinite class with a matching bound}
+\lead{Conditional theorem.} For every integer $k\ge10$, assume each ordinary global is active in at most one type, and privatize it as on page 11. Choose extensions cutting at least $C_t$ on the following inputs, writing the colors of each private vertex as a word across its type's selected inputs.
+\begin{center}
+\begin{tabular*}{.86\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Type & Primary inputs & Word length\\\midrule
+0 & $000,\ 012$ & 2\\
+1 & $100,\ 010,\ 001$ & 3\\
+2 & $200,\ 020,\ 002$ & 3\\\bottomrule
+\end{tabular*}\end{center}
+Suppose every word is entirely ordinary or entirely extra. Extra digits may vary. In this class the optimal ratio is $1-114/(57k^2+741k-720)$. The family on page 4 uses only ordinary private colors on these witnesses.
+
+\sub{A polynomial certificate}
+Set $s=k-10$. The lower bound uses 50 constant, 14 linear and 3 quadratic representative rows. The rows for the ordinary words have total mass $12390+1881s+57s^2$ and witness credit smaller by 114. The following classes describe their shared boundary measure. Except for the indicated collisions the extras are distinct and avoid the primaries.
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Primaries & Additional collision & Mass\\\midrule
+000 & None & $3042+342s$\\
+100 & None & $3420+342s$\\
+012 & None & $1140+114s$\\
+013 & One primary matches an extra & $2394+342s$\\
+012 & One pair of extras matches & $2394+741s+57s^2$\\\bottomrule
+\end{tabular*}\end{center}
+The proof checks the polynomial coefficients of the edge comparisons after accounting for the number of extra labels. It therefore holds for the whole range of $s$, beyond individual integer evaluations.
+
+\sub{Why extra-only words can vary}
+Independently of the row, choose one witness coordinate per type with probability proportional to its allocation. Use the same coordinate for all extra-only words in that type. Each such vertex copies the output of the extra named by its digit there. Against an ordinary word every proxy satisfies its fixed-extra inequality. For two proxies, equal digits need no separation. Distinct digits receive at least the target separation in expectation. Averaging the common coordinate proves the required edge credits.
+
+{\small\color{muted}Arbitrary mixed ordinary and extra words are still an obstacle. The special ten-color criteria on page 11 admit some mixed words and use additional tables. The unrestricted claim here is the upper construction alone.}
+\pagehead{12 \quad LABEL PARTITIONS}{When two vertices can use the same map}
+The earlier tests at nine and ten colors assigned different maps to endpoints of certain edges. A useful relaxation is to allow occasional agreement on which map is used. This extends the admissible \emph{labeled} component tests on page 11. All ordinary-global assumptions there remain in force.
+
+\sub{An exact probability budget}
+Fix one $r$-map certificate, with $r=2$ or 3. For an edge between private words $x,y$ with $a$ matching positions let $C$ be its uncut budget, $36+1080a$ at nine or $114+4092a$ at ten. Let $S$ and $T$ be its average uncut masses with the same map and with distinct maps, respectively. The original different-map proof gives $T\le C$. Draw a partition of all vertices into at most $r$ labeled parts, independently of the certificate row and the digit permutations. Randomly permute map names on the parts. If an edge lies within one part with probability $p$, its expected uncut mass is
+\[
+ (1-p)T+pS\le C\qquad\text{whenever}\qquad
+ p\le\begin{cases}1 & S\le C,\\ (C-T)/(S-T)& S>C.\end{cases}
+\]
+The fixed-to-private marginals are unchanged. One \emph{joint} partition distribution must meet all the edge budgets. This ensures simultaneous vertex colors, so optimizing and summing gives the original lower bound.
+
+For example, uniformly merge two of $r+1$ labels. A pair of different labels merges with probability $1/\binom{r+1}2$. The following counts refer to distinct unordered word pairs. The last column counts a subset of the preceding one.
+\begin{center}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$k$ & Maps & All pairs & $S>C$ & Permit uniform merge\\\midrule
+9 & 3 & 265,356 & 216,873 & 35,598\\
+9 & 2 & 265,356 & 189,977 & 22,273\\
+10 & 2 & 499,500 & 484,869 & 120,177\\\bottomrule
+\end{tabular*}\end{center}
+\lead{Nine.} For the six words $013$ through $018$ all 15 pairs have a cap above $0.977694$ with three maps. Independent uniform map labels per vertex give $p=1/3$. A clique on the six words fails both older crossing lists.
+
+\lead{Ten.} Put $013$ and $104$ on opposite sides and assign $024$ to a fair random side. The caps rounded down are $0.020849,0.549589,0.712863$ for the first pair, then each with $024$. The triangle fails the older crossing test, the 769-word test and the common-digit edge test.
+
+\lead{Two shared vertices.} For a fixed table, two pieces meeting only at a pair of vertices can be joined exactly when their intervals of attainable equality probabilities for that pair intersect. After permuting labels uniformly, equality probability determines the entire joint law on the pair. Sample both pieces conditionally on those labels. See \file{round03/SEPARATORS.md}.
+
+{\small\color{muted}These examples separate tests on fixed witness labels. They do not demonstrate that a graph fails every possible alternative witness selection. Exact comparisons, including separate full permutation checks of the examples, are in \file{checkpoint01/review/merge.py}.}
+\pagehead{13 \quad REVIEW GUIDE}{How to verify the results}
+\sub{Run the exact finite checks}
+Download \file{MAX_K_CUT_VERIFICATION.zip} and its SHA-256 sidecar from the \href{https://github.com/SovereignSteak/sovereignsteak.com/releases/tag/max-k-cut-v1}{project release}. From a clean directory with both files, use Python 3.10 or newer with assertions enabled.
+\begin{center}
+\colorbox{wash}{\parbox{.93\linewidth}{\vspace{4pt}\ttfamily\small
+sha256sum -c MAX\_K\_CUT\_VERIFICATION.zip.sha256\\
+unzip -q MAX\_K\_CUT\_VERIFICATION.zip\\
+cd MAX\_K\_CUT\_VERIFICATION\\
+python3 -B -S verify.py > ../observed.txt \&\& cmp EXPECTED.txt ../observed.txt\vspace{4pt}}}
+\end{center}
+The driver checks the inventory, digests, mathematical comparisons and expected transcript. It uses the Python standard library and needs no optimizer. Keep new files outside the verified tree. Use \file{--workers 1} to run one group at a time.
+
+\sub{Where to look for the proofs}
+\lead{Exact optima and construction.} Under \file{checkpoint01/}, start at \file{CLAIMS.md}. See \file{k4/PROOF.md}, \file{k5/PROOF_NOTE.md}, \file{k6/K6_RETURN/PROOF.md} and \file{high/K7_NEXT_RETURN/inherited/}. Use the higher-color endpoints printed in the top-level transcript. Some historical notes and the first report describe earlier bounds.
+
+\lead{Components.} For triangles, see \file{checkpoint01/high/TRIPLES.md}. For the later proofs, see \file{round02/STARS.md}, \file{round03/TREES.md} and \file{round04/CYCLES.md}. The 648 linear-program branches on 43 sampled matrices are separate experiments. Exhaustive word coverage supplies the four-cycle theorem.
+
+\lead{Integer weights.} Follow the successive reductions in \file{round02/INTEGER.md}, \file{round03/INCIDENCE.md} and \file{round04/INTEGER.md}. The precise fee signs and boundary adjustments are in \file{round04/TABLES.md}.
+
+\sub{What remains open}
+The unrestricted seven-color interval has width about $0.00011979025$. A uniform bound for a diamond would also cover the triangle with a pendant edge by allowing a zero weight. Larger nonstar trees and the complete graph on four vertices remain candidates for further study. The unrestricted minima at eight, nine and ten also remain open.
+
+\sub{Source and credit}
+{\small Ziang Ni, \href{https://arxiv.org/abs/2611.01402v1}{\emph{Improved NP-Hardness of Approximation for Max-3-Cut and for Max-$k$-Cut with Small $k$}}, arXiv:2611.01402v1, 1 November 2026, \S\S4--5, 7--8 and Appendix B. See the \href{https://github.com/ziangni-sys/max-3-cut}{companion code and data}. Ni introduced the framework and the original constructions. The SovereignSteak project used AI agents for discovery, proof development, programming, checks and drafting. The written deductions require independent review. No formalization, priority or endorsement is claimed.}
+\end{document}
